@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>复变函数与积分变换C · 期末复习导航 · 期末复习馆</title>
+<link rel="stylesheet" href="guide.css">
+<style>:root { --accent: #5b4a86; --accent-soft: #eeeaf5; --accent-ink: #46376f; }</style>
+</head>
+<body>
+<div class="doc-banner">
+  <div class="brandline"><span class="seal">复</span><span>期末复习馆 · 资料讲义</span></div>
+  <button type="button" onclick="window.print()">打印 / 存为 PDF</button>
+</div>
+
+<header class="doc-cover" style="--accent:#5b4a86;--accent-soft:#eeeaf5;">
+  <div class="doc-cover-top">期末复习馆 · 学科讲义</div>
+  <span class="kicker">COMPLEX ANALYSIS · INTEGRAL TRANSFORMS</span>
+  <h1>复变函数与积分变换C<br>期末复习导航</h1>
+  <p class="subtitle">先分清“解析”和“可导”，再把积分、级数、留数与两大变换串成一条线。这份导航按你给的 53 页历年真题、20 页重点归纳和 A 卷答案整理，适合考前建立框架、查漏补缺。</p>
+  <div class="meta"><span>武汉理工大学</span><span>2026—2027 学年第一学期</span><span>8 个复习模块</span><span>含历年真题与 A 卷答案</span></div>
+  <div class="watermark" aria-hidden="true">∮</div>
+</header>
+
+<div class="doc-layout">
+  <aside class="toc-wrap" aria-label="目录">
+    <p class="toc-title">目录 · CONTENTS</p>
+    <nav id="TOC"><ul>
+      <li><a href="#sec-1">使用说明</a></li>
+      <li><a href="#sec-2">一、复数与复变函数</a></li>
+      <li><a href="#sec-3">二、解析函数</a></li>
+      <li><a href="#sec-4">三、复变函数的积分</a></li>
+      <li><a href="#sec-5">四、级数与留数</a></li>
+      <li><a href="#sec-6">五、保形映射</a></li>
+      <li><a href="#sec-7">六、傅里叶变换</a></li>
+      <li><a href="#sec-8">七、拉普拉斯变换</a></li>
+      <li><a href="#sec-9">八、考前速查与失分点</a></li>
+      <li><a href="#sec-10">资料与刷题顺序</a></li>
+    </ul></nav>
+  </aside>
+
+  <article class="doc">
+    <div class="doc-body" id="doc-body">
+      <h1 id="sec-1">使用说明</h1>
+      <p>复变函数与积分变换最容易出现两种问题：一是把 <strong>“可导”</strong> 和 <strong>“解析”</strong> 混在一起；二是看到积分、级数、留数各自会算，却不知道题目在考哪一步。下面按“定义—判定—计算—应用”的顺序整理，先过框架，再用真题验证。</p>
+      <blockquote><p><strong>考试口径：</strong>以学校本学期通知和任课老师课件为准。这里的题型提示来自往年 A 卷与所附真题，不能替代本轮考试范围。</p></blockquote>
+      <div class="table-wrap"><table>
+        <thead><tr><th>复习轮次</th><th>做什么</th><th>对应资料</th></tr></thead>
+        <tbody>
+          <tr><td>第一轮：搭框架</td><td>把 8 个模块的概念、判定条件和公式抄成一张纸</td><td>本页一至七节</td></tr>
+          <tr><td>第二轮：练计算</td><td>每类只做 2—3 题，重点检查极点、路径和收敛域</td><td>历年真题 + 重点归纳</td></tr>
+          <tr><td>第三轮：对答案</td><td>按步骤看评分点，把漏写的“因为……所以……”补上</td><td>2024—2025 A 卷答案</td></tr>
+        </tbody>
+      </table></div>
+
+      <h1 id="sec-2">一、复数与复变函数</h1>
+      <h2>1.1 三种表示，先选对用哪一种</h2>
+      <ul>
+        <li><strong>代数形式：</strong>z = x + iy，实部、虚部分别为 x、y。</li>
+        <li><strong>三角形式：</strong>z = r(cos θ + i sin θ)，r = |z|。</li>
+        <li><strong>指数形式：</strong>z = r e<sup>iθ</sup>。乘法、除法、乘方优先用指数形式。</li>
+      </ul>
+      <p>模 |z| = √(x² + y²)；辐角 Arg z 是多值的，主值 arg z 通常取 (-π, π]。写答案时如果没有特别说明，优先写主值。</p>
+      <h2>1.2 乘方与方根</h2>
+      <p>z<sup>n</sup> = r<sup>n</sup> e<sup>inθ</sup>；z 的 n 次方根有 n 个：<strong>z<sub>k</sub> = r<sup>1/n</sup> e<sup>i(θ + 2kπ)/n</sup>，k = 0, 1, …, n-1</strong>。方根题一定要写出所有 k，不要只写一个。</p>
+      <h2>1.3 平面图形与区域</h2>
+      <p>|z - z<sub>0</sub>| = R 是圆周；|z - z<sub>0</sub>| &lt; R 是圆盘；arg(z - z<sub>0</sub>) = α 是从 z<sub>0</sub> 出发的射线。判断区域时，注意边界是否包含：题目说“闭圆盘”还是“开圆盘”。</p>
+      <p><strong>易错：</strong>两个复数一般不比较大小；只有模可以比较大小。复数的辐角不是唯一值，但模和共轭是唯一的。</p>
+
+      <h1 id="sec-3">二、解析函数</h1>
+      <h2>2.1 可导与解析的判定</h2>
+      <p>f(z) = u(x, y) + iv(x, y) 在点 z<sub>0</sub> 可导，必须满足柯西—黎曼方程：</p>
+      <blockquote><p><strong>u<sub>x</sub> = v<sub>y</sub>，u<sub>y</sub> = -v<sub>x</sub></strong></p></blockquote>
+      <p>并且 u、v 在该点可微。可导时，f′(z) = u<sub>x</sub> + iv<sub>x</sub> = v<sub>y</sub> - iu<sub>y</sub>。</p>
+      <ul>
+        <li><strong>可导：</strong>在某一个点（或某条曲线上）满足 C-R 条件。</li>
+        <li><strong>解析：</strong>在该点的某个邻域内处处可导。</li>
+        <li><strong>整函数：</strong>在整个复平面上解析。</li>
+      </ul>
+      <p>常见判断题：只在一条曲线上满足 C-R 条件的函数，通常只是“可导”，不是“解析”。</p>
+      <h2>2.2 调和函数与共轭调和函数</h2>
+      <p>若 u 是调和函数，即 u<sub>xx</sub> + u<sub>yy</sub> = 0，则它可以是某个解析函数的实部。求共轭调和函数 v 时，由 C-R 条件积分，并补上常数。</p>
+      <h2>2.3 初等函数</h2>
+      <ul>
+        <li><strong>指数函数：</strong>e<sup>z</sup> = e<sup>x</sup>(cos y + i sin y)，以 2πi 为周期。</li>
+        <li><strong>对数函数：</strong>Ln z = ln|z| + i Arg z，是多值函数；主值 ln z = ln|z| + i arg z。</li>
+        <li><strong>幂函数：</strong>z<sup>α</sup> = e<sup>α Ln z</sup>，一般也是多值的。</li>
+        <li><strong>三角函数：</strong>sin z、cos z 由指数函数定义，注意它们不再有实数的有界性。</li>
+      </ul>
+      <p><strong>易错：</strong>对数、根号、一般幂函数的多值性；求导时要把“主值分支”与“多值关系”分开。</p>
+
+      <h1 id="sec-4">三、复变函数的积分</h1>
+      <h2>3.1 柯西积分定理</h2>
+      <p>如果 f(z) 在单连通区域 D 内解析，则对 D 内任意一条闭曲线 C：</p>
+      <blockquote><p><strong>∮<sub>C</sub> f(z) dz = 0</strong></p></blockquote>
+      <p>推论：解析函数在单连通区域内的积分与路径无关；沿闭曲线积分可以“变形”到更简单的闭曲线。</p>
+      <h2>3.2 柯西积分公式</h2>
+      <p>若 f 在闭曲线 C 及其内部解析，z<sub>0</sub> 在 C 内部，则：</p>
+      <blockquote><p><strong>f(z<sub>0</sub>) = (1 / 2πi) ∮<sub>C</sub> f(z)/(z - z<sub>0</sub>) dz</strong></p></blockquote>
+      <p>高阶导数公式：f<sup>(n)</sup>(z<sub>0</sub>) = n! / (2πi) ∮<sub>C</sub> f(z)/(z - z<sub>0</sub>)<sup>n+1</sup> dz。计算积分时先看奇点是否在闭曲线内。</p>
+      <h2>3.3 估值与路径</h2>
+      <p>用 ML 不等式：|∮<sub>C</sub> f(z) dz| ≤ M·L，其中 M 是 |f| 在 C 上的最大值，L 是 C 的长度。参数化时，圆通常取 z = z<sub>0</sub> + Re<sup>iθ</sup>，线段取 z = z<sub>0</sub> + t(z<sub>1</sub> - z<sub>0</sub>)。</p>
+      <p><strong>易错：</strong>先画图确认奇点位置；闭合曲线方向（正向为逆时针）；分母写 (z - z<sub>0</sub>)<sup>n+1</sup> 时 n! 不要漏。</p>
+
+      <h1 id="sec-5">四、级数与留数</h1>
+      <h2>4.1 泰勒级数与洛朗级数</h2>
+      <p>解析函数在圆盘内可以展开为泰勒级数，收敛半径等于“到最近奇点的距离”。在圆环 r &lt; |z - z<sub>0</sub>| &lt; R 内可以展开为洛朗级数：</p>
+      <blockquote><p><strong>f(z) = Σ<sub>n=-∞</sub><sup>+∞</sup> c<sub>n</sub>(z - z<sub>0</sub>)<sup>n</sup></strong></p></blockquote>
+      <p>负幂项决定奇点类型：没有负幂项是可去奇点；有限个负幂项是极点；有无限多个负幂项是本性奇点。</p>
+      <h2>4.2 留数</h2>
+      <p>留数是洛朗展开中 (z - z<sub>0</sub>)<sup>-1</sup> 的系数，记作 Res(f, z<sub>0</sub>)。常用公式：</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>奇点类型</th><th>留数求法</th></tr></thead>
+        <tbody>
+          <tr><td>一阶极点 z<sub>0</sub></td><td>Res(f, z<sub>0</sub>) = lim<sub>z→z<sub>0</sub></sub> (z - z<sub>0</sub>) f(z)</td></tr>
+          <tr><td>一阶极点（商的形式）</td><td>若 f = P/Q，P(z<sub>0</sub>) ≠ 0，Q(z<sub>0</sub>) = 0，Q′(z<sub>0</sub>) ≠ 0，则 Res = P(z<sub>0</sub>)/Q′(z<sub>0</sub>)</td></tr>
+          <tr><td>m 阶极点</td><td>Res = 1/(m-1)! · lim<sub>z→z<sub>0</sub></sub> d<sup>m-1</sup>/dz<sup>m-1</sup> [(z-z<sub>0</sub>)<sup>m</sup> f(z)]</td></tr>
+        </tbody>
+      </table></div>
+      <p>留数定理：若 f 在闭曲线 C 内除有限个奇点 z<sub>1</sub>, …, z<sub>n</sub> 外解析，则 ∮<sub>C</sub> f(z) dz = 2πi Σ Res(f, z<sub>k</sub>)。</p>
+      <h2>4.3 留数算实积分</h2>
+      <ul>
+        <li><strong>三角函数有理式：</strong>令 z = e<sup>iθ</sup>，把 sin θ、cos θ 化成 z 的有理式，单位圆上的积分用留数。</li>
+        <li><strong>有理函数在实轴上的积分：</strong>补上上半平面的大半圆，验证弧上积分趋于 0，再用留数定理。</li>
+        <li><strong>含 e<sup>iax</sup> 的积分：</strong>优先用约当引理；注意 a 的符号决定取上半平面还是下半平面。</li>
+      </ul>
+      <p><strong>易错：</strong>洛朗展开前先确定圆环；级数项的符号；实数积分要检查“大弧是否趋于 0”，不能只算留数。</p>
+
+      <h1 id="sec-6">五、保形映射</h1>
+      <p>若 w = f(z) 在区域 D 内解析且 f′(z) ≠ 0，则映射在 D 内保角。最常用的是分式线性变换：</p>
+      <blockquote><p><strong>w = (az + b) / (cz + d)，ad - bc ≠ 0</strong></p></blockquote>
+      <p>它把广义圆周（圆或直线）映成广义圆周，并保持交角。常用子类型：平移、旋转、伸缩、反演。分式线性变换由三个点的像唯一确定，处理“把圆盘映成上半平面”这类题，先找边界上的特殊点。</p>
+      <p><strong>复习重点：</strong>会判断一个变换把哪个区域映到哪个区域；会通过三点的对应关系求变换；知道保角性要求 f′(z) ≠ 0。</p>
+
+      <h1 id="sec-7">六、傅里叶变换</h1>
+      <h2>6.1 定义与常用变换</h2>
+      <p>常用约定：F(ω) = ∫<sub>-∞</sub><sup>+∞</sup> f(t)e<sup>-iωt</sup> dt；逆变换 f(t) = (1/2π) ∫<sub>-∞</sub><sup>+∞</sup> F(ω)e<sup>iωt</sup> dω。不同教材可能把 1/(2π) 放在正变换或逆变换，做题时以老师课件为准。</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>原函数 f(t)</th><th>傅里叶变换 F(ω)</th></tr></thead>
+        <tbody>
+          <tr><td>δ(t)</td><td>1</td></tr>
+          <tr><td>1</td><td>2π δ(ω)</td></tr>
+          <tr><td>e<sup>-at</sup> u(t)，a &gt; 0</td><td>1/(a + iω)</td></tr>
+          <tr><td>矩形脉冲（宽 2a，高 1）</td><td>2 sin(aω)/ω</td></tr>
+        </tbody>
+      </table></div>
+      <h2>6.2 性质</h2>
+      <p>线性、时移、频移、尺度变换、微分、积分、卷积。计算题通常先用性质化简，再代公式，不要一上来积分。</p>
+      <p><strong>易错：</strong>δ 函数的系数；时移和频移的符号；卷积定理中前面的 2π 或 1/(2π) 约定。</p>
+
+      <h1 id="sec-8">七、拉普拉斯变换</h1>
+      <h2>7.1 定义与常用变换</h2>
+      <p>F(s) = ∫<sub>0</sub><sup>+∞</sup> f(t)e<sup>-st</sup> dt，记作 L[f(t)] = F(s)。逆变换记作 L<sup>-1</sup>[F(s)]。</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>f(t)</th><th>F(s)</th></tr></thead>
+        <tbody>
+          <tr><td>e<sup>at</sup></td><td>1/(s - a)</td></tr>
+          <tr><td>t<sup>n</sup></td><td>n!/s<sup>n+1</sup></td></tr>
+          <tr><td>sin ωt</td><td>ω/(s² + ω²)</td></tr>
+          <tr><td>cos ωt</td><td>s/(s² + ω²)</td></tr>
+          <tr><td>u(t - a)</td><td>e<sup>-as</sup>/s</td></tr>
+        </tbody>
+      </table></div>
+      <h2>7.2 常用性质</h2>
+      <ul>
+        <li><strong>时域微分：</strong>L[f′(t)] = sF(s) - f(0)。</li>
+        <li><strong>时域积分：</strong>L[∫<sub>0</sub><sup>t</sup> f(τ)dτ] = F(s)/s。</li>
+        <li><strong>时移：</strong>L[f(t - a)u(t - a)] = e<sup>-as</sup>F(s)。</li>
+        <li><strong>频移：</strong>L[e<sup>at</sup>f(t)] = F(s - a)。</li>
+        <li><strong>卷积：</strong>L[f * g] = F(s)G(s)。</li>
+      </ul>
+      <p>解微分方程时，先取拉普拉斯变换，代入初始条件，解出 F(s)，再部分分式展开后逐项取逆变换。</p>
+      <p><strong>易错：</strong>初始条件 f(0)、f′(0) 要代进去；部分分式拆开后，别忘了 e<sup>at</sup> 对应的分子；单位阶跃 u(t - a) 的时移。</p>
+
+      <h1 id="sec-9">八、考前速查与失分点</h1>
+      <h2>8.1 一条主线</h2>
+      <table>
+        <thead><tr><th>看到什么</th><th>先想到什么</th></tr></thead>
+        <tbody>
+          <tr><td>判断可导/解析</td><td>C-R 方程、可微性、邻域</td></tr>
+          <tr><td>闭曲线积分</td><td>奇点位置、柯西定理、留数定理</td></tr>
+          <tr><td>圆环内展开</td><td>洛朗级数、收敛圆环、奇点</td></tr>
+          <tr><td>实积分</td><td>围道、极点、约当引理</td></tr>
+          <tr><td>微分方程</td><td>拉普拉斯变换、初始条件、部分分式</td></tr>
+        </tbody>
+      </table>
+      <h2>8.2 最容易扣分的地方</h2>
+      <ul>
+        <li>只验 C-R 方程而漏掉“u、v 可微”或“在邻域内成立”。</li>
+        <li>积分时没有确认奇点在闭曲线内，或者没有说明曲线正向。</li>
+        <li>洛朗展开用错圆环，导致负幂项写错。</li>
+        <li>留数公式中 m 阶极点的阶乘和求导次数写反。</li>
+        <li>拉普拉斯变换解方程时漏初始条件，逆变换漏 U(s) 的时移。</li>
+      </ul>
+
+      <h1 id="sec-10">资料与刷题顺序</h1>
+      <p>建议先打开重点归纳建立框架，再按“复变函数部分—积分变换部分”做历年真题，最后用 A 卷答案核对步骤。</p>
+      <ul>
+        <li><a href="../downloads/complex_past.pdf" target="_blank" rel="noopener">复变函数历年真题（53 页）</a></li>
+        <li><a href="../downloads/complex_key_points.pdf" target="_blank" rel="noopener">复变函数与积分变换C 重要知识点归纳（20 页）</a></li>
+        <li><a href="../downloads/complex_answer_2024_2025.pdf" target="_blank" rel="noopener">2024—2025-1 A 卷参考答案（4 页）</a></li>
+        <li><a href="../downloads/complex_pack.zip" target="_blank" rel="noopener">复变函数与积分变换C 全资料包 ZIP</a></li>
+      </ul>
+      <div class="doc-foot"><span>期末复习馆 · 2026.12.28</span><span>资料以学校最新通知为准</span></div>
+    </div>
+  </article>
+</div>
+</body>
+</html>

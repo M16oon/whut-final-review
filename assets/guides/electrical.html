@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>电工与电子技术C · 期末复习导航</title>
+<style>
+  :root {
+    --ink: #1f2c26;
+    --muted: #68736c;
+    --paper: #fffdf7;
+    --wash: #f5f0e4;
+    --line: #ddd4c1;
+    --green: #163d31;
+    --green-2: #235b49;
+    --copper: #a85a2a;
+    --copper-soft: #f6e7d8;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 18px; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    background: var(--wash);
+    font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+    font-size: 15.5px;
+    line-height: 1.85;
+  }
+  a { color: var(--copper); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:hover { color: #753a16; }
+  .page { max-width: 980px; margin: 0 auto; background: var(--paper); box-shadow: 0 0 45px rgba(50, 35, 15, .08); }
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding: 54px 54px 44px;
+    color: #eef3ed;
+    background:
+      radial-gradient(circle at 90% 10%, rgba(212, 165, 104, .25), transparent 36%),
+      linear-gradient(135deg, #102f27 0%, #1c4a3b 100%);
+  }
+  .hero::after {
+    content: "⚡";
+    position: absolute;
+    right: 30px;
+    bottom: -70px;
+    font-size: 240px;
+    line-height: 1;
+    color: rgba(255, 255, 255, .06);
+    font-family: Georgia, serif;
+  }
+  .hero-kicker {
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: #e5bd86;
+    margin: 0 0 18px;
+  }
+  .hero h1 {
+    margin: 0 0 10px;
+    font-family: "Noto Serif CJK SC", "Songti SC", SimSun, serif;
+    font-size: clamp(32px, 5vw, 48px);
+    line-height: 1.28;
+    letter-spacing: 1px;
+  }
+  .hero h1 span { color: #eac38e; }
+  .hero p {
+    max-width: 690px;
+    margin: 0 0 22px;
+    color: #d8e2d8;
+    font-size: 15px;
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; position: relative; z-index: 1; }
+  .chip {
+    border: 1px solid rgba(255, 255, 255, .22);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 13px;
+    color: #f0e5d3;
+    background: rgba(255, 255, 255, .06);
+  }
+  .body { padding: 34px 54px 60px; }
+  .notice {
+    border-left: 4px solid var(--copper);
+    background: #fbf2e7;
+    padding: 15px 18px;
+    margin: 0 0 32px;
+    color: #684326;
+    font-size: 14.5px;
+    border-radius: 0 8px 8px 0;
+  }
+  .notice strong { color: #7e3d16; }
+  h2 {
+    margin: 48px 0 18px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+    font-family: "Noto Serif CJK SC", "Songti SC", SimSun, serif;
+    font-size: 26px;
+    line-height: 1.4;
+    color: var(--green);
+    scroll-margin-top: 16px;
+  }
+  h2::before {
+    content: "";
+    display: inline-block;
+    width: 18px;
+    height: 3px;
+    margin: 0 10px 7px 0;
+    background: var(--copper);
+    vertical-align: middle;
+  }
+  h3 {
+    margin: 26px 0 8px;
+    font-size: 18px;
+    color: #284d3e;
+    scroll-margin-top: 16px;
+  }
+  p { margin: 8px 0; }
+  .lead { font-size: 16px; color: #4d5a52; }
+  .chapter-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .chapter {
+    border: 1px solid #e3dbca;
+    border-radius: 12px;
+    padding: 18px 20px 16px;
+    background: #fffefb;
+    box-shadow: 0 5px 18px rgba(64, 48, 24, .035);
+  }
+  .chapter-no {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 12px;
+    letter-spacing: 1.4px;
+    color: var(--copper);
+    text-transform: uppercase;
+  }
+  .chapter h3 { margin: 3px 0 8px; font-size: 18px; }
+  .chapter ul { margin: 0; padding-left: 19px; color: #46534c; font-size: 14px; line-height: 1.8; }
+  .chapter li { margin: 3px 0; }
+  .answer-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .answer-card {
+    border-radius: 10px;
+    background: #f2f6f1;
+    border: 1px solid #dbe4da;
+    padding: 14px 16px;
+    font-size: 14.3px;
+  }
+  .answer-card strong { color: #254b3d; }
+  .formula-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14.5px;
+    background: #fffefb;
+  }
+  .formula-table th, .formula-table td {
+    border: 1px solid #e3dbca;
+    padding: 9px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .formula-table th { background: #f3ecde; color: #374a40; font-weight: 700; }
+  .formula-table td:first-child { width: 28%; font-weight: 600; color: #314a3e; }
+  .formula {
+    font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+    font-size: 15px;
+    color: #1d3e32;
+  }
+  .resource-group { margin: 18px 0 24px; }
+  .resource-group h3 { margin-top: 0; }
+  .resource-list { display: grid; gap: 10px; }
+  .resource {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 13px 16px;
+    border: 1px solid #e3dbca;
+    border-radius: 10px;
+    background: #fffefb;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color .15s, box-shadow .15s, transform .15s;
+  }
+  .resource:hover {
+    border-color: #c9a27a;
+    box-shadow: 0 6px 20px rgba(80, 55, 20, .08);
+    transform: translateY(-1px);
+    color: inherit;
+  }
+  .resource .tag {
+    flex: 0 0 auto;
+    min-width: 58px;
+    text-align: center;
+    border-radius: 6px;
+    padding: 3px 8px;
+    background: var(--copper-soft);
+    color: #8e4a1c;
+    font-size: 12px;
+    margin-top: 2px;
+  }
+  .resource b { display: block; color: #27473b; font-size: 15.5px; }
+  .resource small { display: block; color: #68736c; font-size: 13px; line-height: 1.6; }
+  .plan {
+    border: 1px solid #e3dbca;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .plan-row {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    border-bottom: 1px solid #ece4d5;
+  }
+  .plan-row:last-child { border-bottom: 0; }
+  .plan-day {
+    background: #f3ecde;
+    padding: 11px 14px;
+    font-weight: 700;
+    color: #755025;
+    font-size: 13.5px;
+  }
+  .plan-task { padding: 11px 16px; color: #445148; font-size: 14.3px; }
+  details {
+    margin: 9px 0;
+    border: 1px solid #e3dbca;
+    border-radius: 9px;
+    background: #fffefb;
+    padding: 0 15px;
+  }
+  summary {
+    cursor: pointer;
+    padding: 11px 0;
+    font-weight: 600;
+    color: #294b3d;
+    font-size: 14.8px;
+  }
+  details[open] summary { color: var(--copper); }
+  details .solution {
+    border-top: 1px dashed #ddd4c1;
+    padding: 8px 0 13px;
+    color: #4a574f;
+    font-size: 14.3px;
+  }
+  .last-minute {
+    border-radius: 14px;
+    padding: 22px 24px;
+    background: linear-gradient(135deg, #fbf4e8, #f6ebd9);
+    border: 1px solid #ead8bb;
+  }
+  .last-minute h3 { margin-top: 0; }
+  .last-minute ul { margin: 8px 0 0; padding-left: 20px; }
+  .last-minute li { margin: 5px 0; font-size: 14.5px; }
+  .footer {
+    margin-top: 44px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    color: #7c857d;
+    font-size: 12.5px;
+    line-height: 1.7;
+  }
+  @media (max-width: 720px) {
+    .hero { padding: 38px 24px 32px; }
+    .body { padding: 26px 22px 44px; }
+    .chapter-grid, .answer-grid { grid-template-columns: 1fr; }
+    .plan-row { grid-template-columns: 76px 1fr; }
+    h2 { font-size: 23px; }
+  }
+  @media print {
+    body { background: #fff; }
+    .page { max-width: none; box-shadow: none; }
+    .hero { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    details { break-inside: avoid; }
+    details > .solution { display: block; }
+    a { color: inherit; text-decoration: none; }
+    .chapter-grid, .answer-grid { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="hero">
+    <p class="hero-kicker">ELECTRICAL &amp; ELECTRONIC TECHNOLOGY · FINAL REVIEW</p>
+    <h1>电工与电子技术<span>C</span><br>期末复习导航</h1>
+    <p>把电路分析、三相交流、电机控制、模拟电子和数字电子的重点串成一条线；先会算，再会选，最后用往年题型检验。</p>
+    <div class="chips">
+      <span class="chip">非电专业 · 90 学时 / 5.5 学分</span>
+      <span class="chip">往年题型参考：选择 30 分 + 大题 7 × 10 分</span>
+      <span class="chip">120 分钟 · 闭卷</span>
+    </div>
+  </header>
+
+  <div class="body">
+    <div class="notice">
+      <strong>先看这一句：</strong>下面的题型和分值来自 <b>2010—2011 学年 A 卷</b>，只能用来了解大致考法，不能当作本学期的考试范围。课程名称在不同培养方案里可能写作“电工与电子技术基础C”，最终以教务系统、课程群和老师今年划的重点为准。
+    </div>
+
+    <p class="lead">这份导航根据武汉理工大学公开课程介绍、往年卷面信息和网络课程目录整理。它不替代教材：适合在刷题前先建立框架，在考前用来查漏。</p>
+
+    <h2 id="_1">一、十章复习地图</h2>
+
+    <div class="chapter-grid">
+      <article class="chapter" id="ch1">
+        <div class="chapter-no">Chapter 01</div>
+        <h3>电路基本概念与基本定律</h3>
+        <ul>
+          <li>电流、电压的参考方向；关联参考方向下 <span class="formula">P = UI</span> 的符号。</li>
+          <li>欧姆定律、开路与短路、额定值。</li>
+          <li>KCL、KVL、电位与两点电压。</li>
+          <li>电压源、电流源的外特性和等效变换。</li>
+          <li>叠加定理的适用条件：线性电路、独立源分别作用。</li>
+        </ul>
+      </article>
+
+      <article class="chapter" id="ch2">
+        <div class="chapter-no">Chapter 02</div>
+        <h3>电路分析方法</h3>
+        <ul>
+          <li>电阻串并联、分压分流、Y—Δ 等效变换。</li>
+          <li>电源等效变换、受控源处理。</li>
+          <li>支路电流法、节点电压法、网孔电流法。</li>
+          <li>戴维宁定理、诺顿定理、最大功率传输。</li>
+          <li>含受控源电路求等效电阻：加压求流或开路短路法。</li>
+        </ul>
+      </article>
+
+      <article class="chapter" id="ch3">
+        <div class="chapter-no">Chapter 03</div>
+        <h3>正弦交流电路</h3>
+        <ul>
+          <li>正弦量三要素、有效值、相位差、相量表示。</li>
+          <li>R、L、C 的相量模型与复阻抗。</li>
+          <li>阻抗串并联、相量图、功率因数提高。</li>
+          <li>有功功率、无功功率、视在功率和功率三角形。</li>
+          <li>串联谐振与并联谐振的条件和特征。</li>
+        </ul>
+      </article>
+
+      <article class="chapter" id="ch4">
+        <div class="chapter-no">Chapter 04</div>
+        <h3>三相电路</h3>
+        <ul>
+          <li>对称三相电源的相序、星形与三角形连接。</li>
+          <li>线电压与相电压、线电流与相电流的关系。</li>
+          <li>三相对称负载的有功功率、无功功率。</li>
+          <li>中性线的作用与不对称负载分析。</li>
+          <li>两瓦计法测三相功率的原理。</li>
+        </ul>
+      </article>
+
+      <article class="chapter" id="ch5">
+        <div class="chapter-no">Chapter 05</div>
+        <h3>磁路与变压器</h3>
+        <ul>
+          <li>磁通、磁感应强度、磁阻和磁路欧姆定律。</li>
+          <li>变压器空载与负载运行、变比与阻抗变换。</li>
+          <li>额定容量、损耗、效率。</li>
+          <li>绕组的同名端与极性判断。</li>
+        </ul>
+      </article>
+
+      <article class="chapter" id="ch6">
+        <div class="chapter-no">Chapter 06</div>
+        <h3>三相异步电动机</h3>
+        <ul>
+          <li>旋转磁场的产生、同步转速和磁极对数。</li>
+          <li>转差率、额定转速、转子电流频率。</li>
+          <li>起动、反转、制动与调速的基本方法。</li>
+          <li>铭牌参数与机械特性曲线。</li>
+        </ul>
+      </article>
+
+      <article class="chapter" id="ch7">
+        <div class="chapter-no">Chapter 07</div>
+        <h3>继电接触器控制</h3>
+        <ul>
+          <li>刀开关、接触器、继电器、按钮、熔断器、热继电器。</li>
+          <li>点动、自锁、正反转、互锁控制电路。</li>
+          <li>短路保护、过载保护、零压保护。</li>
+          <li>看懂主电路与控制电路，并能画互锁回路。</li>
+        </ul>
+      </article>
+
+      <article class="chapter" id="ch8">
+        <div class="chapter-no">Chapter 08</div>
+        <h3>二极管与三极管</h3>
+        <ul>
+          <li>二极管单向导电、稳压管的稳压条件。</li>
+          <li>三极管放大条件、电流关系与三个工作区。</li>
+          <li>共射放大电路的静态工作点、微变等效模型。</li>
+          <li>电压放大倍数、输入电阻、输出电阻。</li>
+          <li>饱和失真与截止失真的判断。</li>
+        </ul>
+      </article>
+
+      <article class="chapter" id="ch9">
+        <div class="chapter-no">Chapter 09</div>
+        <h3>集成运算放大器</h3>
+        <ul>
+          <li>理想运放的“虚短”和“虚断”。</li>
+          <li>比例、加法、减法、积分、微分运算电路。</li>
+          <li>电压比较器与滞回比较器的阈值。</li>
+          <li>深度负反馈条件下闭环增益的计算。</li>
+        </ul>
+      </article>
+
+      <article class="chapter" id="ch10">
+        <div class="chapter-no">Chapter 10</div>
+        <h3>门电路与组合逻辑</h3>
+        <ul>
+          <li>与、或、非、与非、或非、异或门及真值表。</li>
+          <li>逻辑代数化简、摩根定律、最小项。</li>
+          <li>组合逻辑电路的分析与设计。</li>
+          <li>编码器、译码器、数据选择器的基本功能。</li>
+          <li>用与非门实现任意逻辑函数。</li>
+        </ul>
+      </article>
+    </div>
+
+    <h2 id="_2">二、六类必会题</h2>
+
+    <div class="answer-grid">
+      <div class="answer-card">
+        <strong>① 戴维宁 + 最大功率</strong>
+        <p>先断开负载求开路电压 <span class="formula">U_oc</span>，再令独立源置零求等效电阻 <span class="formula">R_0</span>。负载 <span class="formula">R_L = R_0</span> 时获得最大功率，<span class="formula">P_max = U_oc² / (4R_0)</span>。</p>
+      </div>
+      <div class="answer-card">
+        <strong>② 正弦交流与三相</strong>
+        <p>先把各支路化成相量，再按复数串并联；对称三相星形负载 <span class="formula">U_L = √3 U_P</span>、<span class="formula">I_L = I_P</span>，三角形负载 <span class="formula">U_L = U_P</span>、<span class="formula">I_L = √3 I_P</span>。</p>
+      </div>
+      <div class="answer-card">
+        <strong>③ 共射放大电路</strong>
+        <p>直流通路求 <span class="formula">I_B</span>、<span class="formula">I_C</span>、<span class="formula">V_CE</span>；交流通路用微变等效，<span class="formula">A_u ≈ −βR_L′/r_be</span>，注意 <span class="formula">R_L′ = R_C ∥ R_L</span>。</p>
+      </div>
+      <div class="answer-card">
+        <strong>④ 集成运放</strong>
+        <p>先写“虚短” <span class="formula">v₊ ≈ v₋</span> 和“虚断” <span class="formula">i₊ ≈ i₋ ≈ 0</span>，再列节点电流方程。反相比例 <span class="formula">A_u = −R_f/R₁</span>，同相比例 <span class="formula">A_u = 1 + R_f/R₁</span>。</p>
+      </div>
+      <div class="answer-card">
+        <strong>⑤ 组合逻辑设计</strong>
+        <p>列真值表 → 写最小项表达式 → 用卡诺图或代数法化简 → 按“与非门”形式变换 → 画逻辑图。不要漏掉无关项，也不要写错变量顺序。</p>
+      </div>
+      <div class="answer-card">
+        <strong>⑥ 电机与继电控制</strong>
+        <p>先算同步转速 <span class="formula">n₁ = 60f/p</span>，再算转差率 <span class="formula">s = (n₁ − n)/n₁</span>。控制电路题先找“自锁”“互锁”“热继电器常闭”，再说明保护环节。</p>
+      </div>
+    </div>
+
+    <h2 id="_3">三、公式速查</h2>
+
+    <table class="formula-table">
+      <thead>
+        <tr><th>主题</th><th>要记住的式子</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>电阻 Y—Δ</td><td><span class="formula">R_Y = R_Δ / 3</span>；三个相等的电阻才有这个简单关系。</td></tr>
+        <tr><td>正弦电路</td><td><span class="formula">Z = R + j(X_L − X_C)</span>，<span class="formula">X_L = ωL</span>，<span class="formula">X_C = 1/(ωC)</span>。</td></tr>
+        <tr><td>功率</td><td><span class="formula">P = UI cosφ</span>，<span class="formula">Q = UI sinφ</span>，<span class="formula">S = UI</span>，<span class="formula">S² = P² + Q²</span>。</td></tr>
+        <tr><td>对称三相</td><td><span class="formula">P = √3 U_L I_L cosφ</span>，<span class="formula">Q = √3 U_L I_L sinφ</span>。</td></tr>
+        <tr><td>变压器</td><td><span class="formula">U₁/U₂ = N₁/N₂</span>，<span class="formula">I₁/I₂ = N₂/N₁</span>，阻抗折算 <span class="formula">Z₁ = (N₁/N₂)² Z₂</span>。</td></tr>
+        <tr><td>异步电动机</td><td><span class="formula">n₁ = 60f/p</span>，<span class="formula">s = (n₁ − n)/n₁</span>，<span class="formula">n = (1 − s)n₁</span>。</td></tr>
+        <tr><td>三极管</td><td><span class="formula">I_E = I_B + I_C</span>，<span class="formula">I_C = βI_B</span>；固定偏置共射：<span class="formula">I_B = (V_CC − U_BE)/R_B</span>，<span class="formula">V_CE = V_CC − I_C R_C</span>。</td></tr>
+        <tr><td>运放</td><td><span class="formula">v₊ ≈ v₋</span>，<span class="formula">i₊ ≈ i₋ ≈ 0</span>；反相比例 <span class="formula">−R_f/R₁</span>，同相比例 <span class="formula">1 + R_f/R₁</span>。</td></tr>
+        <tr><td>逻辑</td><td><span class="formula">A + A = A</span>，<span class="formula">A · A = A</span>，<span class="formula">A + 1 = 1</span>，<span class="formula">A · 0 = 0</span>，摩根定律 <span class="formula">(AB)′ = A′ + B′</span>。</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="_4">四、外部资料导航</h2>
+    <p class="lead">下面这些是网络上的公开课程与往年资料，不是本站上传的原件。人人文库、book118 等站点可能需要积分或登录；能先看预览就先看预览。</p>
+
+    <div class="resource-group">
+      <h3>校内课程与网络教学平台</h3>
+      <div class="resource-list">
+        <a class="resource" href="https://www.icourse163.org/spoc/course/WHUT-1463269161" target="_blank" rel="noopener">
+          <span class="tag">MOOC</span>
+          <span><b>电工与电子技术基础C · 武汉理工大学（中国大学MOOC SPOC）</b><small>最对口的校内课程页面，可能需要学校账号加入。</small></span>
+        </a>
+        <a class="resource" href="https://mooc1.chaoxing.com/mooc-ans/course/portal/wWvNw_iHW-ZxAEPlJ4KcIg==" target="_blank" rel="noopener">
+          <span class="tag">超星</span>
+          <span><b>电工电子技术基础B · 超星学习通</b><small>林伟、李彬、杨胤铎主讲；不用登录也能看课程目录和大部分章节的 PPT、视频，内容与 C 高度重合。</small></span>
+        </a>
+        <a class="resource" href="https://mooc1.chaoxing.com/mooc-ans/course/portal/6QM21JDZgX034sXyaNtfPw==" target="_blank" rel="noopener">
+          <span class="tag">超星</span>
+          <span><b>电工与电子技术基础A · 超星学习通</b><small>同系列课程，章节更全，可以用来补 B/C 课程没有展开的知识点。</small></span>
+        </a>
+        <a class="resource" href="https://jxpt.whut.edu.cn/meol/article/ListNews.do?courseId=3076" target="_blank" rel="noopener">
+          <span class="tag">校内</span>
+          <span><b>武汉理工网络教学平台 · 电工与电子技术基础C</b><small>平时课件、作业与通知；需要统一身份认证登录。</small></span>
+        </a>
+      </div>
+    </div>
+
+    <div class="resource-group">
+      <h3>往年题与课件</h3>
+      <div class="resource-list">
+        <a class="resource" href="https://www.renrendoc.com/paper/456863714.html" target="_blank" rel="noopener">
+          <span class="tag">复习题</span>
+          <span><b>武汉理工大学电工电子技术基础复习题（50 页，带答案）</b><small>按章覆盖直流电路、正弦交流、三相、磁路与变压器、异步电动机、继电控制、模拟电子和数字电子；最值得先做。</small></span>
+        </a>
+        <a class="resource" href="https://www.renrendoc.com/paper/116293118.html" target="_blank" rel="noopener">
+          <span class="tag">往年卷</span>
+          <span><b>武汉理工大学电工电子C 期末 A 卷及答案（2010—2011 学年）</b><small>用来感受题型：选择填空 30 分 + 7 道大题 × 10 分，120 分钟，闭卷。</small></span>
+        </a>
+        <a class="resource" href="https://max.book118.com/html/2025/0703/8073065115007105.shtm" target="_blank" rel="noopener">
+          <span class="tag">课件</span>
+          <span><b>《电工与电子技术基础C》课件：电路的基本概念与基本定律</b><small>book118 预览，适合配合第一章、第二章使用。</small></span>
+        </a>
+        <a class="resource" href="https://max.book118.com/html/2025/0703/5214144302012234.shtm" target="_blank" rel="noopener">
+          <span class="tag">课件</span>
+          <span><b>《电工与电子技术基础C》课件：半导体二极管和三极管</b><small>含随堂练习，配合第八章使用。</small></span>
+        </a>
+      </div>
+    </div>
+
+    <div class="resource-group">
+      <h3>视频课与知识点补充</h3>
+      <div class="resource-list">
+        <a class="resource" href="https://www.bilibili.com/video/BV1Bx411G75g/" target="_blank" rel="noopener">
+          <span class="tag">速成</span>
+          <span><b>猴博士《电工学（上）》4 小时不挂</b><small>偏应试、节奏快，适合考前补电路、三相、电机与继电控制。</small></span>
+        </a>
+        <a class="resource" href="https://www.bilibili.com/video/BV1nh411H77G/" target="_blank" rel="noopener">
+          <span class="tag">速成</span>
+          <span><b>猴博士《电工学（下）》5 小时不挂</b><small>二极管、三极管、放大电路、运放与数字逻辑的考前突击。</small></span>
+        </a>
+        <a class="resource" href="https://www.bilibili.com/video/BV1kCfPYKEtk/" target="_blank" rel="noopener">
+          <span class="tag">系统</span>
+          <span><b>大连理工大学《电工与电子技术》全 98 讲</b><small>国家级精品课，讲得细，适合真正想听懂的地方。</small></span>
+        </a>
+        <a class="resource" href="https://www.bilibili.com/video/BV1uG3Ez7E4k/" target="_blank" rel="noopener">
+          <span class="tag">系统</span>
+          <span><b>哈尔滨工业大学《电工学》精品课堂</b><small>体系完整，可作为教材同步参考。</small></span>
+        </a>
+        <a class="resource" href="https://zhuanlan.zhihu.com/p/2051772935183020130" target="_blank" rel="noopener">
+          <span class="tag">梳理</span>
+          <span><b>电工学下册期末复习 · 知乎</b><small>适合在看完视频后快速梳理模拟电子、数字电子的重点。</small></span>
+        </a>
+      </div>
+    </div>
+
+    <div class="resource-group">
+      <h3>教材与配套辅导</h3>
+      <div class="resource-list">
+        <a class="resource" href="https://www.hep.com.cn/book/show/ff49896a-0924-426d-8277-9de35a5c3739" target="_blank" rel="noopener">
+          <span class="tag">教材</span>
+          <span><b>秦曾煌《电工学（第七版）（下册）学习辅导与习题解答》</b><small>高教社，配习题答案；超星 A/B 课程的章节与这套体系基本对应。</small></span>
+        </a>
+        <a class="resource" href="https://mall.hep.com.cn/goods-19097.html" target="_blank" rel="noopener">
+          <span class="tag">少学时</span>
+          <span><b>《电工学（少学时）（第四版）学习辅导与习题解答》</b><small>如果你们用的是少学时版，就配套这一本。</small></span>
+        </a>
+      </div>
+    </div>
+
+    <h2 id="_5">五、七天冲刺路线</h2>
+
+    <div class="plan">
+      <div class="plan-row"><div class="plan-day">Day 1</div><div class="plan-task">电路基本概念与基本定律：参考方向、功率符号、KCL/KVL、电位；把课后基础题做一轮。</div></div>
+      <div class="plan-row"><div class="plan-day">Day 2</div><div class="plan-task">等效变换、节点电压、叠加、戴维宁和最大功率；集中练“求 U_oc、R_0”的题。</div></div>
+      <div class="plan-row"><div class="plan-day">Day 3</div><div class="plan-task">正弦相量、阻抗、功率；再进入三相星形/三角形，背清线相关系并做相量图。</div></div>
+      <div class="plan-row"><div class="plan-day">Day 4</div><div class="plan-task">磁路与变压器、异步电动机、继电接触器控制；把自锁、互锁、正反转三个典型回路画一遍。</div></div>
+      <div class="plan-row"><div class="plan-day">Day 5</div><div class="plan-task">二极管、稳压管、三极管、共射放大电路；直流通路和交流微变等效分开做。</div></div>
+      <div class="plan-row"><div class="plan-day">Day 6</div><div class="plan-task">集成运放：比例、加法、减法、积分和比较器；再做组合逻辑真值表、卡诺图和与非门实现。</div></div>
+      <div class="plan-row"><div class="plan-day">Day 7</div><div class="plan-task">限时做一份往年卷，回看错题；最后只背公式、符号、保护环节和易混概念，不再开新题。</div></div>
+    </div>
+
+    <h2 id="_6">六、八道自测</h2>
+    <p class="lead">合上上面的公式，先自己写答案，再点开对照。答错的题回到对应章节重新看一遍。</p>
+
+    <details id="q1">
+      <summary>1. 理想电压源的外特性是什么？它的输出电流由什么决定？</summary>
+      <div class="solution">端电压恒定，不随输出电流变化；输出电流由外电路决定。理想电压源不能短路。</div>
+    </details>
+    <details id="q2">
+      <summary>2. 对称三相负载做星形连接，线电压与相电压是什么关系？</summary>
+      <div class="solution"><span class="formula">U_L = √3 U_P</span>，且线电压超前对应相电压 30°；线电流等于相电流。</div>
+    </details>
+    <details id="q3">
+      <summary>3. 一台 4 极、50 Hz 的异步电动机，同步转速和额定转差率如何计算？</summary>
+      <div class="solution"><span class="formula">n₁ = 60f/p = 60×50/2 = 1500 r/min</span>；若额定转速为 1440 r/min，则 <span class="formula">s = (1500−1440)/1500 = 4%</span>。</div>
+    </details>
+    <details id="q4">
+      <summary>4. 变压器一次侧 220 V、二次侧 22 V，匝数比是多少？若二次侧接 10 Ω，折算到一次侧是多少？</summary>
+      <div class="solution">匝数比 <span class="formula">N₁/N₂ = U₁/U₂ = 10</span>；阻抗折算 <span class="formula">Z₁ = 10² × 10 = 1000 Ω</span>。</div>
+    </details>
+    <details id="q5">
+      <summary>5. 反相比例运算电路中 R₁ = 10 kΩ、R_f = 100 kΩ，电压放大倍数是多少？</summary>
+      <div class="solution"><span class="formula">A_u = −R_f/R₁ = −100/10 = −10</span>。负号表示输出与输入反相。</div>
+    </details>
+    <details id="q6">
+      <summary>6. 两个输入都接在一起的与非门，相当于什么门？</summary>
+      <div class="solution">相当于非门：<span class="formula">(A·A)′ = A′</span>。与非门因此被称为“通用门”。</div>
+    </details>
+    <details id="q7">
+      <summary>7. 某有源二端网络开路电压 12 V、等效内阻 4 Ω，负载获得最大功率时 R_L 和 P_max 各是多少？</summary>
+      <div class="solution"><span class="formula">R_L = R_0 = 4 Ω</span>，<span class="formula">P_max = U_oc²/(4R_0) = 144/16 = 9 W</span>。</div>
+    </details>
+    <details id="q8">
+      <summary>8. 共射放大电路 V_CC = 12 V、R_C = 2 kΩ，静态 I_C = 2 mA，V_CE 是多少？</summary>
+      <div class="solution"><span class="formula">V_CE = V_CC − I_C R_C = 12 − 2 mA × 2 kΩ = 8 V</span>。若算出来接近 0 V，要检查是否进入饱和。</div>
+    </details>
+
+    <h2 id="_7">七、考前最后十分钟</h2>
+    <div class="last-minute">
+      <h3>只背这些，进考场前不慌</h3>
+      <ul>
+        <li><b>符号：</b>关联参考方向下 <span class="formula">P = UI</span> 吸收功率；非关联时取负。电压源不能短路，电流源不能开路。</li>
+        <li><b>戴维宁：</b>断开负载求 <span class="formula">U_oc</span>；独立源置零求 <span class="formula">R_0</span>；最大功率 <span class="formula">R_L = R_0</span>，<span class="formula">P_max = U_oc²/(4R_0)</span>。</li>
+        <li><b>三相：</b>星形 <span class="formula">U_L = √3U_P、I_L = I_P</span>；三角形 <span class="formula">U_L = U_P、I_L = √3I_P</span>；<span class="formula">P = √3U_LI_Lcosφ</span>。</li>
+        <li><b>电机：</b><span class="formula">n₁ = 60f/p</span>，<span class="formula">s = (n₁−n)/n₁</span>；控制电路先找自锁、互锁和热继电器常闭。</li>
+        <li><b>放大：</b>先直流通路求 Q 点，再交流微变等效；<span class="formula">A_u ≈ −βR_L′/r_be</span>。</li>
+        <li><b>运放：</b>虚短 <span class="formula">v₊ ≈ v₋</span>、虚断 <span class="formula">i₊ ≈ i₋ ≈ 0</span>；反相 <span class="formula">−R_f/R₁</span>，同相 <span class="formula">1+R_f/R₁</span>。</li>
+        <li><b>逻辑：</b>摩根定律 <span class="formula">(AB)′ = A′+B′</span>、<span class="formula">(A+B)′ = A′B′</span>；与非门可以搭出所有基本逻辑。</li>
+      </ul>
+    </div>
+
+    <div class="footer">
+      整理说明：内容依据武汉理工大学公开课程介绍、2010—2011 学年电工电子C 往年 A 卷信息及电工与电子技术期末复习会话中的公开资料链接整理，供个人期末复习使用。往年卷、课件与视频版权归原作者和平台所有；外部链接可能随平台调整而失效，请以课程群和任课教师的最新通知为准。
+    </div>
+  </div>
+</main>
+</body>
+</html>

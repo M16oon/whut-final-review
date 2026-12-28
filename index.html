@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f1e6">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="期末复习馆：个人期末复习资料库。概率论、材料力学、理论力学、船体结构与制图、数值分析、马原、电工、复变、毛概，一站复习。">
+  <title>期末复习馆 · 把一学期，读薄一点。</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f5c4c'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-size='38' font-family='serif' fill='%23fbf7ee'%3E%E5%A4%8D%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <aside id="sidebar" class="sidebar" aria-label="主导航">
+      <a class="brand" href="#/" aria-label="期末复习馆 首页">
+        <span class="brand-mark">复</span>
+        <span class="brand-text">
+          <strong>期末复习馆</strong>
+          <small>FINAL REVIEW</small>
+        </span>
+      </a>
+
+      <nav class="side-nav" id="side-nav" aria-label="复习导航"></nav>
+
+      <div class="side-bottom">
+        <div class="side-progress" id="side-progress"></div>
+        <button class="side-profile" id="profile-btn" type="button" title="设置本机显示的昵称，不会上传">
+          <span class="avatar" id="profile-avatar" data-profile-avatar>同</span>
+          <span>
+            <strong id="profile-name" data-profile-name>同学</strong>
+            <small>点击设置本机昵称</small>
+          </span>
+        </button>
+      </div>
+    </aside>
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+    <div class="app-main">
+      <header class="topbar">
+        <button id="menu-btn" class="icon-btn menu-btn" type="button" aria-label="打开导航">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <div id="crumb" class="crumb" aria-live="polite"></div>
+        <div class="topbar-actions">
+          <button id="search-btn" class="search-pill" type="button" aria-label="搜索全站">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5" stroke-linecap="round"/></svg>
+            <span>搜索资料、知识点、题目</span>
+            <kbd>Ctrl K</kbd>
+          </button>
+          <div class="topbar-date" id="topbar-date"></div>
+        </div>
+      </header>
+
+      <main id="view" class="view" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <div id="overlay-root"></div>
+  <div id="search-root"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+
+  <noscript>
+    <div style="padding:40px;text-align:center">这个复习网站需要启用 JavaScript 才能显示课程和资料。</div>
+  </noscript>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/bank.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

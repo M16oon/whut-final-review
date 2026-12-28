@@ -1,0 +1,1698 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>数值分析B 期末复习讲义 · 期末复习馆</title>
+<link rel="stylesheet" href="guide.css">
+<style>:root { --accent: #5b4a86; --accent-soft: #eeeaf5; --accent-ink: #5b4a86; }</style>
+
+</head>
+<body>
+<div class="doc-banner">
+  <div class="brandline"><span class="seal">复</span><span>期末复习馆 · 资料讲义</span></div>
+  <button type="button" onclick="window.print()">打印 / 存为 PDF</button>
+</div>
+
+<header class="doc-cover" style="--accent:#5b4a86;--accent-soft:#eeeaf5;">
+  <div class="doc-cover-top">期末复习馆 · 学科讲义</div>
+  <span class="kicker">NUMERICAL ANALYSIS · B</span>
+  <h1>数值分析B<br>期末复习讲义</h1>
+  <p class="subtitle">九个专题，把误差、方程、方程组、插值与积分串成一条线。每个专题都配了可以遮住答案重做的例题。</p>
+  <div class="meta"><span>武汉理工大学</span><span>2026 年 12 月</span><span>9 个专题 · 27 道例题</span><span>完整过程与答案</span></div>
+  <div class="watermark" aria-hidden="true">9</div>
+</header>
+<div class="doc-layout">
+  <aside class="toc-wrap" aria-label="目录">
+    <p class="toc-title">目录 · CONTENTS</p>
+    <nav id="TOC"><ul><li><a href="#sec-1">前言｜这份讲义怎么用</a><ul><li><a href="#sec-2">内容地图</a></li><li><a href="#sec-3">符号与写法</a></li><li><a href="#sec-4">复习路线</a></li></ul></li><li><a href="#sec-5">专题1｜误差与数值稳定性</a><ul><li><a href="#sec-6">一、知识框架</a></li><li><a href="#sec-7">二、公式与结论</a></li><li><a href="#sec-8">三、易错提醒</a></li><li><a href="#sec-9">四、例题（3 道）</a></li></ul></li><li><a href="#sec-13">专题2｜方程求根</a><ul><li><a href="#sec-14">一、知识框架</a></li><li><a href="#sec-15">二、公式与结论</a></li><li><a href="#sec-16">三、易错提醒</a></li><li><a href="#sec-17">四、例题（3 道）</a></li></ul></li><li><a href="#sec-21">专题3｜范数与方程组性态</a><ul><li><a href="#sec-22">一、知识框架</a></li><li><a href="#sec-23">二、公式与结论</a></li><li><a href="#sec-24">三、易错提醒</a></li><li><a href="#sec-25">四、例题（3 道）</a></li></ul></li><li><a href="#sec-29">专题4｜线性方程组直接法</a><ul><li><a href="#sec-30">一、知识框架</a></li><li><a href="#sec-31">二、公式与结论</a></li><li><a href="#sec-32">三、易错提醒</a></li><li><a href="#sec-33">四、例题（3 道）</a></li></ul></li><li><a href="#sec-37">专题5｜线性方程组迭代法</a><ul><li><a href="#sec-38">一、知识框架</a></li><li><a href="#sec-39">二、公式与结论</a></li><li><a href="#sec-40">三、易错提醒</a></li><li><a href="#sec-41">四、例题（3 道）</a></li></ul></li><li><a href="#sec-45">专题6｜插值法：Lagrange 与 Newton</a><ul><li><a href="#sec-46">一、知识框架</a></li><li><a href="#sec-47">二、公式与结论</a></li><li><a href="#sec-48">三、易错提醒</a></li><li><a href="#sec-49">四、例题（3 道）</a></li></ul></li><li><a href="#sec-53">专题7｜Hermite、分段插值与三次样条</a><ul><li><a href="#sec-54">一、知识框架</a></li><li><a href="#sec-55">二、公式与结论</a></li><li><a href="#sec-56">三、易错提醒</a></li><li><a href="#sec-57">四、例题（3 道）</a></li></ul></li><li><a href="#sec-61">专题8｜数值积分</a><ul><li><a href="#sec-62">一、知识框架</a></li><li><a href="#sec-63">二、公式与结论</a></li><li><a href="#sec-64">三、易错提醒</a></li><li><a href="#sec-65">四、例题（3 道）</a></li></ul></li><li><a href="#sec-69">专题9｜数值微分</a><ul><li><a href="#sec-70">一、知识框架</a></li><li><a href="#sec-71">二、公式与结论</a></li><li><a href="#sec-72">三、易错提醒</a></li><li><a href="#sec-73">四、例题（3 道）</a></li></ul></li><li><a href="#sec-77">附录A｜考前速查表</a><ul><li><a href="#sec-78">A.1 误差与方程求根</a></li><li><a href="#sec-79">A.2 范数、条件数与线性方程组</a></li><li><a href="#sec-80">A.3 插值与数值积分</a></li><li><a href="#sec-81">A.4 数值微分</a></li></ul></li><li><a href="#sec-82">附录B｜考场易错 20 条</a></li><li><a href="#sec-83">附录C｜最后检查清单</a></li></ul></nav>
+  </aside>
+  <article class="doc">
+    <div id="doc-body"><h1 id="sec-1">前言｜这份讲义怎么用</h1>
+<p>本讲义依据你提供的九份课程课件整理，覆盖误差、方程求根、线性方程组、插值、数值积分与数值微分。按数值分析B的学习要求，重心放在<strong>会判断、会列式、会计算、会估计误差</strong>；必要的定理只保留结论和适用条件，不展开偏理论的长证明。</p>
+<p>建议按三轮使用：</p>
+<ul>
+<li>
+<p><strong>第一轮：过框架。</strong> 每个专题先看“知识框架”和“公式与结论”，把条件、公式、误差阶对应起来。</p>
+</li>
+<li>
+<p><strong>第二轮：动手算。</strong> 先遮住“解”和“答案”独立完成三道例题，再对照过程找错因。三题按“基础—综合—提升”排列。</p>
+</li>
+<li>
+<p><strong>第三轮：查漏补缺。</strong> 考前只看“易错提醒”和书末的公式速查表，把容易混的符号、阶数、边界条件再过一遍。</p>
+</li>
+</ul>
+<h2 id="sec-2">内容地图</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>课件章节</th>
+<th>本讲义专题</th>
+<th>核心方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第一章 绪论</td>
+<td>专题1 误差与数值稳定性</td>
+<td>误差限、有效数字、误差传播、算法稳定性</td>
+</tr>
+<tr>
+<td>第二章 方程求根</td>
+<td>专题2 方程求根</td>
+<td>二分法、不动点迭代、Newton法、弦截法、收敛阶</td>
+</tr>
+<tr>
+<td>第三章 线性方程组（范数）</td>
+<td>专题3 范数与方程组性态</td>
+<td>向量/矩阵范数、谱半径、条件数</td>
+</tr>
+<tr>
+<td>第三章 线性方程组（直接法）</td>
+<td>专题4 线性方程组直接法</td>
+<td>Gauss消元、列主元、Doolittle LU、Cholesky、追赶法</td>
+</tr>
+<tr>
+<td>第三章 线性方程组（迭代法）</td>
+<td>专题5 线性方程组迭代法</td>
+<td>Jacobi、Gauss-Seidel、SOR、收敛判据、共轭梯度法简介</td>
+</tr>
+<tr>
+<td>第五章 插值</td>
+<td>专题6 插值法：Lagrange与Newton</td>
+<td>Lagrange插值、差商、Newton插值、Aitken/Neville、等距差分</td>
+</tr>
+<tr>
+<td>第五章 分段插值</td>
+<td>专题7 Hermite、分段插值与三次样条</td>
+<td>三次Hermite、分段线性、三次样条、三转角/三弯矩</td>
+</tr>
+<tr>
+<td>第七章 数值积分</td>
+<td>专题8 数值积分</td>
+<td>机械求积、Simpson公式、复化公式、Romberg、Gauss求积</td>
+</tr>
+<tr>
+<td>第八章 数值微分</td>
+<td>专题9 数值微分</td>
+<td>中点公式、三点公式、积分法求导、样条求导、Richardson外推</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="sec-3">符号与写法</h2>
+<ul>
+<li>
+<p>本讲义用 x^* 表示精确解或精确值，用 x_k 表示第 k 次近似值；误差 e_k=x_k-x^*，误差限记作 ε。</p>
+</li>
+<li>
+<p>h 表示步长；M_r 表示区间上 |f^{(r)}(x)| 的上界；ρ(B) 表示矩阵 B 的谱半径；cond(A) 表示条件数。</p>
+</li>
+<li>
+<p>公式中的 n 在不同章节含义不同：插值中常指“节点数减 1”，复化求积中常指“子区间个数”。做题时先看清 h 与 n 的定义，这是本章最容易丢分的地方。</p>
+</li>
+<li>
+<p>数值结果保留 4～6 位小数即可；考试中若题目指定精度，以题目为准。</p>
+</li>
+</ul>
+<h2 id="sec-4">复习路线</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>要解决的问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第 1 步：背条件</td>
+<td>这个公式什么时候能用？迭代收敛看什么？插值阶数由什么决定？</td>
+</tr>
+<tr>
+<td>第 2 步：套格式</td>
+<td>Gauss消元、LU分解、Jacobi/GS/SOR、差商表、Romberg表、Gauss节点，都是固定格式。</td>
+</tr>
+<tr>
+<td>第 3 步：会估误差</td>
+<td>截断误差阶、余项公式、误差限；不要把“误差阶”和“实际误差”混为一谈。</td>
+</tr>
+<tr>
+<td>第 4 步：防常规错</td>
+<td>符号、下标、h 的定义、n 的奇偶、边界条件、迭代法收敛的充要条件。</td>
+</tr>
+</tbody>
+</table></div>
+<h1 id="sec-5">专题1｜误差与数值稳定性</h1>
+<blockquote>
+<p><strong>提示</strong> 对应课件：第一章 绪论。本专题在考试中常以选择、填空和小计算出现，重点是<strong>有效数字、误差限、误差传播和算法稳定性</strong>。</p>
+</blockquote>
+<h2 id="sec-6">一、知识框架</h2>
+<ul>
+<li>
+<p><strong>误差来源</strong>：模型误差、观测误差、截断误差（方法误差）、舍入误差。前两项来自建模和测量，后两项来自算法和计算机表示。</p>
+</li>
+<li>
+<p><strong>绝对误差与相对误差</strong>：绝对误差反映“差多少”，相对误差反映“差的比例”。绝对误差有量纲，相对误差无量纲。</p>
+</li>
+<li>
+<p><strong>有效数字</strong>：从第一个非零数字起，到末位数字止；它既与绝对误差限有关，也与数的规格化写法有关。</p>
+</li>
+<li>
+<p><strong>误差传播</strong>：加减法看绝对误差，乘法、除法看相对误差；相近数相减会严重损失有效数字。</p>
+</li>
+<li>
+<p><strong>算法稳定性</strong>：好算法在计算过程中不会把初始小误差不断放大；递推方向的选取可能决定算法是否稳定。</p>
+</li>
+</ul>
+<h2 id="sec-7">二、公式与结论</h2>
+<p><strong>1. 绝对误差、相对误差与误差限</strong></p>
+<p align="center">绝对误差：e=x-x^*；绝对误差限：|e|≤ε。</p>
+<p align="center">相对误差：e_r=e/x^*；相对误差限：|e_r|≤ε/|x^*|（x^*≠0）。</p>
+<p><strong>2. 有效数字</strong></p>
+<p align="center">若 x^*=±0.a_1 a_2…×10^m（a_1≠0），且 |x-x^*|≤0.5×10^(m-n)，则 x^* 有 n 位有效数字。</p>
+<p align="center">若 x^* 有 n 位有效数字，则其相对误差限约为 (1/(2a_1))×10^(-(n-1))。</p>
+<p><strong>3. 函数误差传播</strong></p>
+<p align="center">设 y=f(x_1,…,x_n)，则 |δy|≈Σ_{i=1}^n |∂f/∂x_i|·|δx_i|。</p>
+<p align="center">相对误差近似为：e_r(y)≈Σ_{i=1}^n (x_i/f)·(∂f/∂x_i)·e_r(x_i)。</p>
+<p><strong>4. 四则运算的误差界</strong></p>
+<p align="center">加减：|δ(x±y)|≤|δx|+|δy|；乘除：相对误差限近似为各因子相对误差限之和。</p>
+<p align="center">乘法：|δ(xy)|≈|x||δy|+|y||δx|；除法：|δ(x/y)|≈(|x||δy|+|y||δx|)/|y|^2。</p>
+<p><strong>5. 条件数与稳定性</strong></p>
+<p align="center">函数值的相对条件数：cond(f,x)=|x f'(x)/f(x)|。</p>
+<p align="center">条件数大表示问题本身敏感；算法稳定表示计算过程不额外放大误差。两者不是一回事。</p>
+<h2 id="sec-8">三、易错提醒</h2>
+<ul>
+<li>
+<p><strong>0.2300 有 4 位有效数字，0.0023 只有 2 位</strong>；后面的 0 是否算有效数字，要看它是否表示精度。</p>
+</li>
+<li>
+<p>写成 12300 时有效数字不明确；写成 0.123×10^5 只有 3 位，写成 1.2300×10^4 有 5 位。</p>
+</li>
+<li>
+<p><strong>有效数字位数 ≠ 小数点后位数</strong>。3.1416 有 5 位有效数字，但只精确到小数点后 4 位。</p>
+</li>
+<li>
+<p>相近数相减时，绝对误差不一定大，但相对误差可能急剧增大；能改写公式的要先改写。</p>
+</li>
+<li>
+<p>递推计算中，若误差传播因子绝对值大于 1，算法可能不稳定；反向递推常能把“放大”变成“缩小”。</p>
+</li>
+</ul>
+<h2 id="sec-9">四、例题（3 道）</h2>
+<h3 id="sec-10">例1.1　有效数字的判定（基础）</h3>
+<blockquote>
+<p><strong>题目</strong> 已知 π=3.14159265…，取近似值 π<em>=3.1416。问 π</em> 有几位有效数字？并求其相对误差限。</p>
+</blockquote>
+<p><strong>解：</strong> （1）把 π* 写成规格化形式：π*=0.31416×10^1，故 m=1，a_1=3。</p>
+<p>（2）计算绝对误差：</p>
+<p align="center">|π-π*|=|3.14159265…-3.1416|=7.35×10^(-6)。</p>
+<p>（3）判断有效数字位数：</p>
+<p align="center">n=5 时，0.5×10^(1-5)=5×10^(-5)，7.35×10^(-6)≤5×10^(-5)；</p>
+<p align="center">n=6 时，0.5×10^(1-6)=5×10^(-7)，7.35×10^(-6)&gt;5×10^(-7)。</p>
+<p>所以 π* 有 5 位有效数字。</p>
+<p>（4）相对误差限：</p>
+<p align="center">ε_r≤(1/(2a_1))×10^(-(n-1))=(1/6)×10^(-4)≈1.67×10^(-5)。</p>
+<blockquote>
+<p><strong>答案</strong> π* 有 5 位有效数字；相对误差限约为 1.67×10^(-5)，实际相对误差约为 2.34×10^(-6)。</p>
+</blockquote>
+<h3 id="sec-11">例1.2　圆柱体积的误差传播（综合）</h3>
+<blockquote>
+<p><strong>题目</strong> 用 V=πr^2h 计算圆柱体积。测得 r=2.50 cm，h=10.0 cm，误差限分别为 δr=0.005 cm，δh=0.02 cm。求 V 的相对误差限和绝对误差限。</p>
+</blockquote>
+<p><strong>解：</strong> （1）相对误差传播：</p>
+<p align="center">V=πr^2h  ⇒  e_r(V)≈2e_r(r)+e_r(h)。</p>
+<p>（2）代入相对误差限：</p>
+<p align="center">e_r(r)≈0.005/2.50=0.002，e_r(h)≈0.02/10.0=0.002。</p>
+<p align="center">e_r(V)≤2×0.002+0.002=0.006=0.6%。</p>
+<p>（3）计算体积和绝对误差限：</p>
+<p align="center">V=π×2.50^2×10.0=62.5π≈196.35 (cm^3)。</p>
+<p align="center">δV≤196.35×0.006≈1.18 (cm^3)。</p>
+<blockquote>
+<p><strong>答案</strong> V≈196.35 cm^3，相对误差限约为 0.6%，绝对误差限约为 1.18 cm^3。</p>
+</blockquote>
+<h3 id="sec-12">例1.3　递推公式的稳定性（提升）</h3>
+<blockquote>
+<p><strong>题目</strong> 计算 I_n=∫<em n-1="">0^1 x^n/(x+5) dx。若用递推公式 I_n=1/n-5I</em>，取初值 I_0*=0.182322（六位小数），问递推计算 I_8 是否稳定？请用误差传播说明。</p>
+</blockquote>
+<p><strong>解：</strong> （1）精确初值与初始误差：</p>
+<p align="center">I_0=∫_0^1 dx/(x+5)=ln 6-ln 5≈0.1823215568。</p>
+<p align="center">e_0=I_0*-I_0≈4.43×10^(-7)。</p>
+<p>（2）递推式的误差传播：</p>
+<p>由 I_n=1/n-5I_{n-1} 两边作差，得</p>
+<p align="center">e_n=-5e_{n-1}  ⇒  |e_n|=5^n|e_0|。</p>
+<p>即每递推一步，误差放大约 5 倍；n 越大越不稳定。</p>
+<p>（3）实际递推结果（按上述初值，中间保留足够位数）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>n</th>
+<th>递推值 I_n*</th>
+<th>精确值 I_n</th>
+<th>误差 I_n*-I_n</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0.182322</td>
+<td>0.18232156</td>
+<td>4.43×10^(-7)</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0.088390</td>
+<td>0.08839222</td>
+<td>-2.22×10^(-6)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0.058050</td>
+<td>0.05805942</td>
+<td>-9.42×10^(-6)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>0.034583</td>
+<td>0.02846775</td>
+<td>6.12×10^(-3)</td>
+</tr>
+<tr>
+<td>8</td>
+<td>0.191964</td>
+<td>0.01883692</td>
+<td>1.73×10^(-1)</td>
+</tr>
+</tbody>
+</table></div>
+<p>（4）到 n=8 时，误差已放大到</p>
+<p align="center">|e_8|≈5^8×4.43×10^(-7)≈0.173，</p>
+<p>与表中结果一致，已完全没有有效数字。</p>
+<blockquote>
+<p><strong>答案</strong> 正向递推 I_n=1/n-5I_{n-1} 误差按 5 倍放大，不稳定；应改用反向递推 I_{n-1}=(1/n-I_n)/5，误差每步缩小为原来的 1/5，或在区间上直接数值积分。</p>
+</blockquote>
+<h1 id="sec-13">专题2｜方程求根</h1>
+<blockquote>
+<p><strong>提示</strong> 对应课件：第二章 方程求根。B 级考试重点是二分法的次数估计、不动点迭代的收敛条件、Newton 公式与收敛阶，以及“该选哪种方法”的判断。</p>
+</blockquote>
+<h2 id="sec-14">一、知识框架</h2>
+<ul>
+<li>
+<p><strong>二分法</strong>：只要求函数连续且端点异号，收敛慢但可靠；不能求偶重根。</p>
+</li>
+<li>
+<p><strong>不动点迭代</strong>：把 f(x)=0 改写成 x=g(x)，在区间上验证“映射到自身”和“压缩条件”后，迭代收敛。</p>
+</li>
+<li>
+<p><strong>Newton 法</strong>：用切线代替曲线，局部二阶收敛；对初值敏感，需要 f'(x)≠0。</p>
+</li>
+<li>
+<p><strong>弦截法</strong>：用割线斜率代替导数，不用算导数，超线性收敛（阶约 1.618）。</p>
+</li>
+<li>
+<p><strong>收敛阶</strong>：看误差递推 e_{k+1}≈C e_k^p 中的 p；p=1 线性，p=2 二次。</p>
+</li>
+<li>
+<p><strong>停止准则</strong>：常用 |x_{k+1}-x_k|&lt;ε 或 |f(x_{k+1})|&lt;ε；前者控制步长，后者控制残量，不能互相替代。</p>
+</li>
+</ul>
+<h2 id="sec-15">二、公式与结论</h2>
+<p><strong>1. 二分法</strong></p>
+<p align="center">区间 [a,b] 上 f(a)f(b)&lt;0，第 k 次二分后的误差：|x_k-x^*|≤(b-a)/2^(k+1)。</p>
+<p align="center">若要 |x_k-x^*|≤ε，至少迭代 k≥log_2((b-a)/ε)-1 次。</p>
+<p><strong>2. 不动点迭代</strong></p>
+<p align="center">x_{k+1}=g(x_k)。若 g 在 [a,b] 上连续，g([a,b])⊂[a,b]，且 |g'(x)|≤L&lt;1，则迭代收敛到唯一不动点。</p>
+<p align="center">误差估计：|x_k-x^*|≤L/(1-L)·|x_k-x_{k-1}|。</p>
+<p align="center">误差估计（用初值）：|x_k-x^*|≤L^k/(1-L)·|x_1-x_0|。</p>
+<p><strong>3. Newton 法</strong></p>
+<p align="center">x_{k+1}=x_k-f(x_k)/f'(x_k)。</p>
+<p align="center">若 f'(x^*)≠0，f'' 连续，则 Newton 法在 x^* 附近二阶收敛；e_{k+1}≈(f''(x^*)/(2f'(x^*)))e_k^2。</p>
+<p><strong>4. 弦截法</strong></p>
+<p align="center">x_{k+1}=x_k-f(x_k)(x_k-x_{k-1})/(f(x_k)-f(x_{k-1}))。</p>
+<p align="center">收敛阶 p=(1+√5)/2≈1.618；需要两个初值，不需要导数。</p>
+<p><strong>5. 重根情形</strong></p>
+<p align="center">若 x^* 是 m 重根，Newton 法一般只线性收敛；可改用 x_{k+1}=x_k-m f(x_k)/f'(x_k)。</p>
+<h2 id="sec-16">三、易错提醒</h2>
+<ul>
+<li>
+<p>二分法必须先验证端点异号；题目只给“根在区间内”还不够。</p>
+</li>
+<li>
+<p>不动点迭代的三个条件要同时看：连续、映射到自身、压缩。只算 |g'(x^*)|&lt;1 只能说明局部收敛。</p>
+</li>
+<li>
+<p>Newton 法二阶收敛是<strong>局部</strong>结论，初值不好可能发散或跳到别的根。</p>
+</li>
+<li>
+<p>弦截法虽然不用导数，但每一步要保存前两个点；收敛阶不是 2。</p>
+</li>
+<li>
+<p>停止准则要和题目要求的精度对应；只满足 |x_{k+1}-x_k|&lt;ε 不代表 |x_{k+1}-x^*|&lt;ε，除非有误差界估计。</p>
+</li>
+</ul>
+<h2 id="sec-17">四、例题（3 道）</h2>
+<h3 id="sec-18">例2.1　二分法的迭代次数（基础）</h3>
+<blockquote>
+<p><strong>题目</strong> 用二分法求 f(x)=x^3-x-1=0 在区间 [1,2] 内的根。若要求误差不超过 10^(-5)，至少需要迭代多少次？并写出前三次迭代区间。</p>
+</blockquote>
+<p><strong>解：</strong> （1）验证有根：f(1)=-1&lt;0，f(2)=5&gt;0，且 f 连续，故 [1,2] 内有根。</p>
+<p>（2）对分一次，误差不超过区间长度的一半：</p>
+<p align="center">|x_k-x^*|≤(b-a)/2^(k+1)=1/2^(k+1)。</p>
+<p>令 1/2^(k+1)≤10^(-5)，则 2^(k+1)≥10^5。因为 2^16=65536&lt;10^5，2^17=131072≥10^5，所以 k+1≥17，即 k≥16。</p>
+<p>（3）前三次迭代：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>k</th>
+<th>区间</th>
+<th>中点 x_k</th>
+<th>f(x_k) 及符号、新区间</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>[1,2]</td>
+<td>1.5</td>
+<td>0.875&gt;0，取 [1,1.5]</td>
+</tr>
+<tr>
+<td>2</td>
+<td>[1,1.5]</td>
+<td>1.25</td>
+<td>-0.296875&lt;0，取 [1.25,1.5]</td>
+</tr>
+<tr>
+<td>3</td>
+<td>[1.25,1.5]</td>
+<td>1.375</td>
+<td>0.224609&gt;0，取 [1.25,1.375]</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>答案</strong> 至少需要 16 次迭代；根约为 1.32472。</p>
+</blockquote>
+<h3 id="sec-19">例2.2　不动点迭代的收敛性与误差估计（综合）</h3>
+<blockquote>
+<p><strong>题目</strong> 求方程 x^3-x-1=0 的正根。构造迭代 x_{k+1}=(x_k+1)^(1/3)，取 x_0=1.5。证明迭代在 [1.3,1.4] 上收敛，并计算 x_1,x_2,x_3，估计 x_3 的误差。</p>
+</blockquote>
+<p><strong>解：</strong> （1）把方程改写成 x=(x+1)^(1/3)，令 g(x)=(x+1)^(1/3)。</p>
+<p>（2）验证映射与压缩：</p>
+<p>g(1.3)=1.3200，g(1.4)=1.3389，故 g([1.3,1.4])⊂[1.3,1.4]。</p>
+<p align="center">g'(x)=1/(3(x+1)^(2/3))，在 [1.3,1.4] 上 |g'(x)|≤1/(3×2.3^(2/3))≈0.1913&lt;1。</p>
+<p>所以迭代收敛到唯一不动点。</p>
+<p>（3）迭代计算：</p>
+<p align="center">x_0=1.5，x_1=(2.5)^(1/3)≈1.357209，</p>
+<p align="center">x_2=(2.357209)^(1/3)≈1.330861，</p>
+<p align="center">x_3=(2.330861)^(1/3)≈1.325884。</p>
+<p>（4）误差估计：</p>
+<p align="center">|x_3-x^*|≤L/(1-L)·|x_3-x_2|，L≈0.1913。</p>
+<p align="center">|x_3-x_2|≈0.004977，故 |x_3-x^*|≤0.1913/0.8087×0.004977≈0.00118。</p>
+<blockquote>
+<p><strong>答案</strong> x_3≈1.325884，误差不超过约 0.0012；真实根 x^*≈1.324718，实际误差约 0.00117。</p>
+</blockquote>
+<h3 id="sec-20">例2.3　Newton 法的二次收敛（提升）</h3>
+<blockquote>
+<p><strong>题目</strong> 用 Newton 法求 f(x)=x^3-x-1=0 的正根，取 x_0=1.5。写出迭代公式并计算前四步，验证其平方收敛性。</p>
+</blockquote>
+<p><strong>解：</strong> （1）迭代公式：</p>
+<p align="center">f'(x)=3x^2-1，x_{k+1}=x_k-(x_k^3-x_k-1)/(3x_k^2-1)。</p>
+<p>（2）迭代计算：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>k</th>
+<th>x_k</th>
+<th>f(x_k)</th>
+<th>误差 e_k=x_k-x^*</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>1.5</td>
+<td>0.875</td>
+<td>0.175282</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1.347826</td>
+<td>0.100682</td>
+<td>0.023108</td>
+</tr>
+<tr>
+<td>2</td>
+<td>1.325200</td>
+<td>0.002058</td>
+<td>0.000482</td>
+</tr>
+<tr>
+<td>3</td>
+<td>1.324718</td>
+<td>9.24×10^(-7)</td>
+<td>2.17×10^(-7)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>1.324718</td>
+<td>≈0</td>
+<td>≈0</td>
+</tr>
+</tbody>
+</table></div>
+<p>（3）验证平方收敛：</p>
+<p align="center">e_2/e_1^2≈0.903，e_3/e_2^2≈0.931，e_4/e_3^2≈0.931。</p>
+<p>比值趋于常数，且 e_{k+1} 与 e_k^2 同阶，说明是二阶收敛。</p>
+<blockquote>
+<p><strong>答案</strong> x^*≈1.324717957；Newton 法从 x_0=1.5 出发，3 步已非常接近真根，误差按平方关系迅速减小。</p>
+</blockquote>
+<h1 id="sec-21">专题3｜范数与方程组性态</h1>
+<blockquote>
+<p><strong>提示</strong> 对应课件：第三章 线性方程组（范数部分）。重点是会算向量范数和矩阵的 1/∞/2/F 范数，以及用条件数解释“为什么解对数据敏感”。</p>
+</blockquote>
+<h2 id="sec-22">一、知识框架</h2>
+<ul>
+<li>
+<p><strong>向量范数</strong>：满足非负性、齐次性、三角不等式的函数；常用 1-范数、2-范数、∞-范数。</p>
+</li>
+<li>
+<p><strong>矩阵范数</strong>：算子范数由“矩阵对单位球的拉伸”定义；1-范数取最大列和，∞-范数取最大行和，2-范数取最大奇异值。</p>
+</li>
+<li>
+<p><strong>谱半径</strong>：ρ(A)=max|λ_i|；有 ρ(A)≤‖A‖。</p>
+</li>
+<li>
+<p><strong>条件数</strong>：cond(A)=‖A‖‖A^{-1}‖；条件数越大越病态。</p>
+</li>
+<li>
+<p><strong>常用结论</strong>：cond₂(A) 对正交变换不变；若 A 对称正定，cond₂(A)=λ_{max}/λ_{min}；cond(A)≥1。</p>
+</li>
+</ul>
+<h2 id="sec-23">二、公式与结论</h2>
+<p><strong>1. 向量范数</strong></p>
+<p align="center">‖x‖_1=Σ|x_i|；‖x‖_2=√(Σx_i^2)；‖x‖_∞=max|x_i|；‖x‖_p=(Σ|x_i|^p)^(1/p)。</p>
+<p><strong>2. 矩阵算子范数</strong></p>
+<p align="center">‖A‖_1=max_j Σ_i|a_{ij}|（最大列和）。</p>
+<p align="center">‖A‖_∞=max_i Σ_j|a_{ij}|（最大行和）。</p>
+<p align="center">‖A‖_2=√(max λ_i(A^T A))=σ_{max}(A)（最大奇异值）。</p>
+<p align="center">‖A‖_F=√(Σ_iΣ_j a_{ij}^2)=√(tr(A^T A))。</p>
+<p><strong>3. 相容性</strong></p>
+<p align="center">‖Ax‖≤‖A‖·‖x‖；‖AB‖≤‖A‖·‖B‖；ρ(A)≤‖A‖。</p>
+<p><strong>4. 条件数</strong></p>
+<p align="center">cond(A)=‖A‖·‖A^{-1}‖；cond_p(A)=‖A‖_p·‖A^{-1}‖_p。</p>
+<p align="center">若 A 对称正定，cond₂(A)=λ_{max}/λ_{min}=κ(A)。</p>
+<p><strong>5. 扰动估计</strong></p>
+<p align="center">仅 b 扰动：‖δx‖/‖x‖≤cond(A)·‖δb‖/‖b‖。</p>
+<p align="center">A 扰动：‖δx‖/‖x‖≤cond(A)/(1-cond(A)‖δA‖/‖A‖)·(‖δA‖/‖A‖+‖δb‖/‖b‖)。</p>
+<h2 id="sec-24">三、易错提醒</h2>
+<ul>
+<li>
+<p>1-范数是<strong>列和</strong>最大，∞-范数是<strong>行和</strong>最大，别记反。</p>
+</li>
+<li>
+<p>2-范数不是“元素平方和开方”，后者是 F-范数；‖A‖₂ 要求 A^T A 的最大特征值。</p>
+</li>
+<li>
+<p>谱半径是特征值模的最大值；它不一定等于任何算子范数，但总不超过算子范数。</p>
+</li>
+<li>
+<p>条件数与所取范数有关；比较条件数时要说明是 cond₁、cond∞ 还是 cond₂。</p>
+</li>
+<li>
+<p>条件数大是“问题病态”，不是“算法不稳定”；稳定算法也可能解病态问题，但精度受问题本身限制。</p>
+</li>
+</ul>
+<h2 id="sec-25">四、例题（3 道）</h2>
+<h3 id="sec-26">例3.1　向量与矩阵范数的计算（基础）</h3>
+<blockquote>
+<p><strong>题目</strong> 设 x=(1,-2,3)^T，A=[[2,-1,0],[-1,2,-1],[0,-1,2]]。求 ‖x‖₁、‖x‖₂、‖x‖∞，以及 ‖A‖₁、‖A‖∞、‖A‖₂、‖A‖F。</p>
+</blockquote>
+<p><strong>解：</strong> （1）向量范数：</p>
+<p align="center">‖x‖₁=|1|+|-2|+|3|=6；‖x‖₂=√(1+4+9)=√14；‖x‖∞=max{1,2,3}=3。</p>
+<p>（2）矩阵的 1-范数和 ∞-范数：</p>
+<p>A 的列绝对值和为 3,4,3，故 ‖A‖₁=4；行绝对值和为 3,4,3，故 ‖A‖∞=4。</p>
+<p>（3）矩阵的 2-范数：</p>
+<p>A 对称，A^T A=A^2，特征值为 (2-√2)^2，4，(2+√2)^2，故</p>
+<p align="center">‖A‖₂=√((2+√2)^2)=2+√2≈3.414。</p>
+<p>（4）F-范数：</p>
+<p align="center">‖A‖F=√(2^2+(-1)^2+(-1)^2+2^2+(-1)^2+(-1)^2+2^2)=√12=2√3。</p>
+<blockquote>
+<p><strong>答案</strong> ‖x‖₁=6，‖x‖₂=√14，‖x‖∞=3；‖A‖₁=4，‖A‖∞=4，‖A‖₂=2+√2，‖A‖F=2√3。</p>
+</blockquote>
+<h3 id="sec-27">例3.2　条件数与解的敏感性（综合）</h3>
+<blockquote>
+<p><strong>题目</strong> 设 A=[[1,1],[1,1.0001]]，b=(1,1)^T。求 cond∞(A)。若 b 变为 b~=(1,1.0001)^T，求 x=A^{-1}b 与 x~=A^{-1}b~，并验证相对误差界。</p>
+</blockquote>
+<p><strong>解：</strong> （1）A 的行绝对值和均为 2.0001，故 ‖A‖∞=2.0001。</p>
+<p>（2）A^{-1}=[[10001,-10000],[-10000,10000]]，其行绝对值和为 20001，故 ‖A^{-1}‖∞=20001。</p>
+<p align="center">cond∞(A)=2.0001×20001≈40004.0001。</p>
+<p>（3）解方程：</p>
+<p align="center">x=A^{-1}b=(1,0)^T，x~=A^{-1}b~=(0,1)^T。</p>
+<p>（4）相对扰动：</p>
+<p align="center">‖b~-b‖∞/‖b‖∞=0.0001/1=10^(-4)；</p>
+<p align="center">‖x~-x‖∞/‖x‖∞=1/1=1。</p>
+<p>条件数给出的界为 cond∞(A)×10^(-4)≈4.0004，实际放大为 1，虽然未超过界，但已说明解对 b 的微小变化极其敏感。</p>
+<blockquote>
+<p><strong>答案</strong> cond∞(A)≈4.0004×10^4；b 的第 2 个分量只改 10^{-4}，解从 (1,0)^T 变成 (0,1)^T，A 为典型病态矩阵。</p>
+</blockquote>
+<h3 id="sec-28">例3.3　Hilbert 矩阵的病态性（提升）</h3>
+<blockquote>
+<p><strong>题目</strong> 设 H₃=[[1,1/2,1/3],[1/2,1/3,1/4],[1/3,1/4,1/5]]。验证其逆矩阵，并求 cond∞(H₃)。</p>
+</blockquote>
+<p><strong>解：</strong> （1）H₃ 的逆矩阵为</p>
+<p align="center">H₃^(-1)=[[9,-36,30],[-36,192,-180],[30,-180,180]]。</p>
+<p>（2）计算 ∞-范数：</p>
+<p align="center">‖H₃‖∞=max{1+1/2+1/3,1/2+1/3+1/4,1/3+1/4+1/5}=11/6。</p>
+<p align="center">‖H₃^(-1)‖∞=max{9+36+30,36+192+180,30+180+180}=408。</p>
+<p>（3）条件数：</p>
+<p align="center">cond∞(H₃)=11/6×408=748。</p>
+<blockquote>
+<p><strong>答案</strong> cond∞(H₃)=748；事实上 cond₂(H₃)≈524。Hilbert 矩阵随阶数增加条件数迅速增大，是典型病态矩阵。</p>
+</blockquote>
+<h1 id="sec-29">专题4｜线性方程组直接法</h1>
+<blockquote>
+<p><strong>提示</strong> 对应课件：第三章 线性方程组（直接法部分）。B 级考试通常考一道“Gauss 消元/列主元”“Doolittle LU”“Cholesky”或“追赶法”的计算题，关键是<strong>消元顺序、乘子符号和回代</strong>。</p>
+</blockquote>
+<h2 id="sec-30">一、知识框架</h2>
+<ul>
+<li>
+<p><strong>Gauss 消元</strong>：通过初等行变换把增广矩阵化为上三角，再回代；计算量 O(n^3)。</p>
+</li>
+<li>
+<p><strong>列主元消元</strong>：每步选当前列绝对值最大的元素做主元，交换行后再消元，减小舍入误差。</p>
+</li>
+<li>
+<p><strong>LU 分解</strong>：A=LU，L 为单位下三角，U 为上三角；先解 Ly=b，再解 Ux=y。</p>
+</li>
+<li>
+<p><strong>Doolittle 分解</strong>：L 的对角元全为 1；这是最常用的 LU 分解格式。</p>
+</li>
+<li>
+<p><strong>Cholesky 分解</strong>：若 A 对称正定，则 A=LL^T，L 为下三角；计算量约为 LU 的一半。</p>
+</li>
+<li>
+<p><strong>追赶法</strong>：三对角方程组的 LU 分解，计算量 O(n)，不要用一般消元硬算。</p>
+</li>
+</ul>
+<h2 id="sec-31">二、公式与结论</h2>
+<p><strong>1. Gauss 消元与列主元</strong></p>
+<p align="center">第 k 步选 |a_{ik}| 最大的行 i≥k 作为主元行，交换后消去下方元素。</p>
+<p align="center">回代：x_n=b_n/a_{nn}，x_i=(b_i-Σ_{j=i+1}^n a_{ij} x_j)/a_{ii}。</p>
+<p><strong>2. Doolittle LU 分解</strong></p>
+<p align="center">u_{1j}=a_{1j} (j=1,…,n)，l_{i1}=a_{i1}/u_{11} (i=2,…,n)。</p>
+<p align="center">u_{kj}=a_{kj}-Σ_{r=1}^{k-1}l_{kr} u_{rj}；l_{ik}=(a_{ik}-Σ_{r=1}^{k-1}l_{ir} u_{rk})/u_{kk}。</p>
+<p align="center">求解：Ly=b（前代），Ux=y（回代）。</p>
+<p><strong>3. Cholesky 分解</strong></p>
+<p align="center">l_{11}=√a_{11}；l_{i1}=a_{i1}/l_{11} (i=2,…,n)。</p>
+<p align="center">l_{ii}=√(a_{ii}-Σ_{k=1}^{i-1}l_{ik}^2)；l_{ij}=(a_{ij}-Σ_{k=1}^{j-1}l_{ik} l_{jk})/l_{jj} (j&lt;i)。</p>
+<p><strong>4. 追赶法</strong></p>
+<p align="center">三对角：a_i x_{i-1}+b_i x_i+c_i x_{i+1}=d_i，i=1,…,n（a_1=c_n=0）。</p>
+<p align="center">前代：c_1'=c_1/b_1，d_1'=d_1/b_1；对 i=2,…,n：</p>
+<p align="center">c_i'=c_i/(b_i-a_i c_{i-1}')，d_i'=(d_i-a_i d_{i-1}')/(b_i-a_i c_{i-1}')。</p>
+<p align="center">回代：x_n=d_n'，x_i=d_i'-c_i' x_{i+1}，i=n-1,…,1。</p>
+<p><strong>5. 计算量与适用条件</strong></p>
+<p align="center">一般 Gauss/LU 约 O(n^3)；追赶法 O(n)；Cholesky 要求 A 对称正定。</p>
+<h2 id="sec-32">三、易错提醒</h2>
+<ul>
+<li>
+<p>列主元是“当前列中绝对值最大”，不是“整个矩阵最大”；换行时不要把增广列忘了。</p>
+</li>
+<li>
+<p>消元乘子 m_{ik}=a_{ik}/a_{kk}，更新公式是“本行减去 m_{ik} 倍主元行”，符号别写反。</p>
+</li>
+<li>
+<p>LU 分解中 L 是单位下三角；如果题目要求 Crout 或 Doolittle，先看清 L 的对角元是谁为 1。</p>
+</li>
+<li>
+<p>Cholesky 分解前先验证对称正定；若开方出现负数，说明不是正定矩阵（或数据抄错）。</p>
+</li>
+<li>
+<p>追赶法要求三对角；若出现零主元，仍可能需要交换，不能盲目套公式。</p>
+</li>
+</ul>
+<h2 id="sec-33">四、例题（3 道）</h2>
+<h3 id="sec-34">例4.1　Gauss 列主元消元（基础）</h3>
+<blockquote>
+<p><strong>题目</strong> 用列主元 Gauss 消元法解方程组：2x_1+x_2-x_3=8，-3x_1-x_2+2x_3=-11，-2x_1+x_2+2x_3=-3。</p>
+</blockquote>
+<p><strong>解：</strong> （1）写出增广矩阵：</p>
+<p align="center">[2, 1, -1 | 8]；[-3, -1, 2 | -11]；[-2, 1, 2 | -3]。</p>
+<p>（2）第 1 列绝对值最大为 3（第 2 行），交换第 1、2 行：</p>
+<p align="center">[-3, -1, 2 | -11]；[2, 1, -1 | 8]；[-2, 1, 2 | -3]。</p>
+<p>（3）消元：</p>
+<p align="center">m_{21}=2/(-3)=-2/3，R_2←R_2+(2/3)R_1，得 [0, 1/3, 1/3 | 2/3]；</p>
+<p align="center">m_{31}=(-2)/(-3)=2/3，R_3←R_3-(2/3)R_1，得 [0, 5/3, 2/3 | 13/3]。</p>
+<p>（4）第 2 列中 5/3 大于 1/3，交换第 2、3 行，再消元：</p>
+<p align="center">m_{32}=(1/3)/(5/3)=1/5，R_3←R_3-(1/5)R_2，得 [0, 0, 1/5 | -1/5]。</p>
+<p>（5）回代：</p>
+<p align="center">x_3=(-1/5)/(1/5)=-1；</p>
+<p align="center">x_2=(13/3-(2/3)(-1))/(5/3)=3；</p>
+<p align="center">x_1=(-11+3+2(-1))/(-3)=2。</p>
+<blockquote>
+<p><strong>答案</strong> x=(2,3,-1)^T。代回原方程验证：2×2+3-(-1)=8，-6-3-2=-11，-4+3-2=-3。</p>
+</blockquote>
+<h3 id="sec-35">例4.2　Doolittle LU 分解（综合）</h3>
+<blockquote>
+<p><strong>题目</strong> 对 A=[[4,2,0],[2,5,2],[0,2,6]] 作 Doolittle 分解，并解 Ax=(8,18,22)^T。</p>
+</blockquote>
+<p><strong>解：</strong> （1）设 A=LU，L 为单位下三角：</p>
+<p align="center">L=[[1,0,0],[1/2,1,0],[0,1/2,1]]，U=[[4,2,0],[0,4,2],[0,0,5]]。</p>
+<p>（2）验证 LU：</p>
+<p align="center">LU 的第 2 行：0.5×[4,2,0]+[0,4,2]=[2,5,2]；第 3 行：0.5×[0,4,2]+[0,0,5]=[0,2,6]。</p>
+<p>（3）解 Ly=b：</p>
+<p align="center">y_1=8；0.5 y_1+y_2=18 ⇒ y_2=14；0.5 y_2+y_3=22 ⇒ y_3=15。</p>
+<p>（4）解 Ux=y：</p>
+<p align="center">5x_3=15 ⇒ x_3=3；4x_2+2x_3=14 ⇒ x_2=2；4x_1+2x_2=8 ⇒ x_1=1。</p>
+<blockquote>
+<p><strong>答案</strong> x=(1,2,3)^T。</p>
+</blockquote>
+<h3 id="sec-36">例4.3　Cholesky 分解（提升）</h3>
+<blockquote>
+<p><strong>题目</strong> 设 A=[[4,2,-2],[2,5,1],[-2,1,6]]，验证 A 对称正定，作 Cholesky 分解，并解 Ax=(2,15,18)^T。</p>
+</blockquote>
+<p><strong>解：</strong> （1）A 对称；顺序主子式为 4&gt;0，4×5-2^2=16&gt;0，det A=64&gt;0，故 A 对称正定。</p>
+<p>（2）计算 L：</p>
+<p align="center">l_{11}=√4=2；</p>
+<p align="center">l_{21}=2/2=1，l_{22}=√(5-1^2)=2；</p>
+<p align="center">l_{31}=-2/2=-1，l_{32}=(1-1×(-1))/2=1，l_{33}=√(6-(-1)^2-1^2)=2。</p>
+<p>所以</p>
+<p align="center">L=[[2,0,0],[1,2,0],[-1,1,2]]，且 LL^T=A。</p>
+<p>（3）解 Ly=b：</p>
+<p align="center">2y_1=2 ⇒ y_1=1；y_1+2y_2=15 ⇒ y_2=7；-y_1+y_2+2y_3=18 ⇒ y_3=6。</p>
+<p>（4）解 L^T x=y：</p>
+<p align="center">2x_3=6 ⇒ x_3=3；2x_2+x_3=7 ⇒ x_2=2；2x_1+x_2-x_3=1 ⇒ x_1=1。</p>
+<blockquote>
+<p><strong>答案</strong> x=(1,2,3)^T；L 如上，计算量约为 LU 的一半。</p>
+</blockquote>
+<h1 id="sec-37">专题5｜线性方程组迭代法</h1>
+<blockquote>
+<p><strong>提示</strong> 对应课件：第三章 线性方程组（迭代法部分）。重点是会写 Jacobi、Gauss-Seidel、SOR 的迭代格式，会用谱半径或严格对角占优判断收敛，并会比较收敛快慢。</p>
+</blockquote>
+<h2 id="sec-38">一、知识框架</h2>
+<ul>
+<li>
+<p><strong>迭代思想</strong>：把 Ax=b 拆成 A=D-L-U，构造 x^{(k+1)}=Bx^{(k)}+f；误差按 B 的幂次传播。</p>
+</li>
+<li>
+<p><strong>Jacobi 法</strong>：每步只用上一次的旧值，天然适合并行。</p>
+</li>
+<li>
+<p><strong>Gauss-Seidel 法</strong>：每步立即用最新值，通常比 Jacobi 快，但并非总是。</p>
+</li>
+<li>
+<p><strong>SOR 法</strong>：在 Gauss-Seidel 基础上做超松弛/低松弛，ω=1 退化为 GS；0&lt;ω&lt;2 是收敛的必要范围（对一般矩阵）。</p>
+</li>
+<li>
+<p><strong>收敛判据</strong>：迭代法收敛的充要条件是谱半径 ρ(B)&lt;1；严格对角占优是充分条件。</p>
+</li>
+<li>
+<p><strong>共轭梯度法</strong>：只针对对称正定矩阵，不用矩阵分解，理论上有有限步终止性；本课程只要求了解基本思想和适用条件。</p>
+</li>
+</ul>
+<h2 id="sec-39">二、公式与结论</h2>
+<p><strong>1. 矩阵分裂与收敛性</strong></p>
+<p align="center">A=D-L-U，D 为对角，-L 为严格下三角，-U 为严格上三角。</p>
+<p align="center">迭代矩阵 B_J=D^{-1}(L+U)，B_{GS}=(D-L)^{-1}U，B_{SOR}=(D-ωL)^{-1}((1-ω)D+ωU)。</p>
+<p align="center">收敛充要条件：ρ(B)&lt;1；误差估计：‖x^{(k)}-x^*‖≤‖B‖^k‖x^{(0)}-x^*‖。</p>
+<p><strong>2. Jacobi 迭代</strong></p>
+<p align="center">x_i^{(k+1)}=(b_i-Σ_{j≠i}a_{ij} x_j^{(k)})/a_{ii}，i=1,…,n。</p>
+<p><strong>3. Gauss-Seidel 迭代</strong></p>
+<p align="center">x_i^{(k+1)}=(b_i-Σ_{j&lt;i}a_{ij} x_j^{(k+1)}-Σ_{j&gt;i}a_{ij} x_j^{(k)})/a_{ii}。</p>
+<p><strong>4. SOR 迭代</strong></p>
+<p align="center">x_i^{(k+1)}=(1-ω)x_i^{(k)}+(ω/a_{ii})(b_i-Σ_{j&lt;i}a_{ij} x_j^{(k+1)}-Σ_{j&gt;i}a_{ij} x_j^{(k)})。</p>
+<p align="center">若 A 对称正定，则 SOR 收敛的充要条件为 0&lt;ω&lt;2；ω=1 时为 GS。</p>
+<p><strong>5. 最优松弛因子</strong></p>
+<p align="center">对满足一定条件的三对角/相容次序矩阵，ρ_J 为 Jacobi 谱半径，则 ω_{opt}=2/(1+√(1-ρ_J^2))，ρ_{SOR}=ω_{opt}-1。</p>
+<p><strong>6. 充分条件</strong></p>
+<p align="center">若 A 严格对角占优（|a_{ii}|&gt;Σ_{j≠i}|a_{ij}|），则 Jacobi 与 GS 均收敛。</p>
+<p align="center">若 A 对称正定，则 GS 收敛；Jacobi 收敛需要额外条件（如 2D-A 正定）。</p>
+<h2 id="sec-40">三、易错提醒</h2>
+<ul>
+<li>
+<p>Jacobi 用的是<strong>旧值</strong>，GS 用的是<strong>最新值</strong>；写分量公式时不要把上标 k、k+1 混用。</p>
+</li>
+<li>
+<p>谱半径小于 1 才是充要条件；只验证“严格对角占优”是充分条件，不是必要条件。</p>
+</li>
+<li>
+<p>GS 通常比 Jacobi 快，但并非在任何矩阵上都更快；考试若问“哪个快”，要用谱半径比较。</p>
+</li>
+<li>
+<p>SOR 的 ω 必须满足 0&lt;ω&lt;2；ω&gt;2 一般不收敛。ω 的最优值依赖矩阵，不要死记。</p>
+</li>
+<li>
+<p>迭代法误差估计里的 ‖B‖ 要取相容范数；不同范数得到的估计可能不同。</p>
+</li>
+</ul>
+<h2 id="sec-41">四、例题（3 道）</h2>
+<h3 id="sec-42">例5.1　Jacobi 与 Gauss-Seidel 迭代（基础）</h3>
+<blockquote>
+<p><strong>题目</strong> 设 A=[[4,-1,0],[-1,4,-1],[0,-1,4]]，b=(2,6,2)^T。写出 Jacobi 与 GS 迭代矩阵，求谱半径，并计算两种方法的前两步（取 x^{(0)}=0）。</p>
+</blockquote>
+<p><strong>解：</strong> （1）A=4I-L-U，其中 -L 为严格下三角，-U 为严格上三角。</p>
+<p align="center">B_J=(1/4)[[0,-1,0],[-1,0,-1],[0,-1,0]]，特征值为 ±√2/4，0，故 ρ_J=√2/4≈0.3536&lt;1。</p>
+<p align="center">B_{GS}=[[0,-1/4,0],[0,1/16,-1/4],[0,-1/64,1/16]]，特征值为 1/8，0，0，故 ρ_{GS}=1/8=0.125&lt;1。</p>
+<p>两种方法都收敛，GS 的谱半径更小。</p>
+<p>（2）Jacobi 迭代（旧值）：</p>
+<p align="center">x_1^{(1)}=(2+0)/4=0.5，x_2^{(1)}=(6+0+0)/4=1.5，x_3^{(1)}=(2+0)/4=0.5；</p>
+<p align="center">x_1^{(2)}=(2+1.5)/4=0.875，x_2^{(2)}=(6+0.5+0.5)/4=1.75，x_3^{(2)}=(2+1.5)/4=0.875。</p>
+<p>（3）GS 迭代（最新值）：</p>
+<p align="center">x_1^{(1)}=(2+0)/4=0.5，x_2^{(1)}=(6+0.5+0)/4=1.625，x_3^{(1)}=(2+1.625)/4=0.90625；</p>
+<p align="center">x_1^{(2)}=(2+1.625)/4=0.90625，x_2^{(2)}=(6+0.90625+0.90625)/4=1.953125，x_3^{(2)}=(2+1.953125)/4=0.988281。</p>
+<blockquote>
+<p><strong>答案</strong> 两种方法均收敛；前两步结果如上。精确解为 x=(1,2,1)^T，GS 的迭代值更接近精确解。</p>
+</blockquote>
+<h3 id="sec-43">例5.2　SOR 迭代与最优松弛因子（综合）</h3>
+<blockquote>
+<p><strong>题目</strong> 设 A=[[2,-1,0],[-1,2,-1],[0,-1,2]]，b=(1,0,1)^T。求 ρ_J、ρ_{GS} 和最优松弛因子 ω_{opt}；取 ω=1.2，计算 SOR 的前两步（x^{(0)}=0），并与 GS 比较。</p>
+</blockquote>
+<p><strong>解：</strong> （1）Jacobi 与 GS 的迭代矩阵：</p>
+<p align="center">B_J=[[0,1/2,0],[1/2,0,1/2],[0,1/2,0]]，特征值为 0，±√2/2，故 ρ_J=√2/2≈0.7071。</p>
+<p align="center">B_{GS} 的特征值为 0，0，1/2，故 ρ_{GS}=0.5。</p>
+<p>（2）最优松弛因子：</p>
+<p align="center">ω_{opt}=2/(1+√(1-ρ_J^2))=2/(1+√(1-0.5))=2/(1+√0.5)≈1.1716。</p>
+<p>（3）ω=1.2 时，SOR 分量为</p>
+<p align="center">x_1^{(k+1)}=-0.2x_1^{(k)}+0.6(1+x_2^{(k)})；</p>
+<p align="center">x_2^{(k+1)}=-0.2x_2^{(k)}+0.6(x_1^{(k+1)}+x_3^{(k)})；</p>
+<p align="center">x_3^{(k+1)}=-0.2x_3^{(k)}+0.6(1+x_2^{(k+1)})。</p>
+<p>从 x^{(0)}=0 出发：</p>
+<p align="center">x^{(1)}=(0.6,0.36,0.816)^T；</p>
+<p align="center">x^{(2)}=(0.696,0.8352,0.93792)^T。</p>
+<p>（4）比较：ω=1.2 时 ρ_{SOR}≈0.200，小于 ρ_{GS}=0.5，因此 SOR 收敛更快；精确解为 (1,1,1)^T。</p>
+<blockquote>
+<p><strong>答案</strong> ρ_J≈0.7071，ρ_{GS}=0.5，ω_{opt}≈1.1716；ω=1.2 时前两步如上，收敛速度快于 GS。</p>
+</blockquote>
+<h3 id="sec-44">例5.3　Jacobi 收敛而 GS 发散的矩阵（提升）</h3>
+<blockquote>
+<p><strong>题目</strong> 设 A=[[1,-2,-2],[-1,1,-2],[-1,2,1]]。分别求 Jacobi 和 GS 的迭代矩阵，并判断两种方法是否收敛。由此说明什么？</p>
+</blockquote>
+<p><strong>解：</strong> （1）计算迭代矩阵：</p>
+<p align="center">B_J=[[0,-2,-2],[-1,0,-2],[-1,2,0]]，B_{GS}=[[0,-2,-2],[0,2,0],[0,6,2]]。</p>
+<p>（2）判断 Jacobi：</p>
+<p align="center">B_J^3=0，故 B_J 的全部特征值为 0，ρ(B_J)=0&lt;1，Jacobi 收敛（且最多 3 步终止）。</p>
+<p>（3）判断 GS：</p>
+<p align="center">B_{GS} 的特征值为 2，2，0，故 ρ(B_{GS})=2&gt;1，GS 不收敛。</p>
+<blockquote>
+<p><strong>答案</strong> 该矩阵 Jacobi 收敛而 GS 发散。这说明“GS 一定比 Jacobi 好”是错的；判断收敛只能看谱半径，严格对角占优等只是充分条件。</p>
+</blockquote>
+<h1 id="sec-45">专题6｜插值法：Lagrange 与 Newton</h1>
+<blockquote>
+<p><strong>提示</strong> 对应课件：第五章插值。重点是 Lagrange 基函数、Newton 差商表、插值余项和等距节点差分公式；计算题要会列表、会代入、会估误差。</p>
+</blockquote>
+<h2 id="sec-46">一、知识框架</h2>
+<ul>
+<li>
+<p><strong>插值问题</strong>：求次数不超过 n 的多项式 P_n，使 P_n(x_i)=y_i（i=0,…,n）；节点互异时解唯一。</p>
+</li>
+<li>
+<p><strong>Lagrange 插值</strong>：用基函数直接写出；形式对称，但增加节点后所有基函数都要重算。</p>
+</li>
+<li>
+<p><strong>Newton 插值</strong>：用差商构造；增加节点只需增加一项，适合列表计算。</p>
+</li>
+<li>
+<p><strong>插值余项</strong>：误差由 f^{(n+1)} 和节点多项式 ω_{n+1}(x) 决定；它是“误差界”的来源。</p>
+</li>
+<li>
+<p><strong>等距节点</strong>：Newton 前插、后插公式，分别适合 x 靠近节点表左端、右端的情形。</p>
+</li>
+<li>
+<p><strong>Aitken/Neville</strong>：用递推表逐步增加节点，适合手算或编程。</p>
+</li>
+</ul>
+<h2 id="sec-47">二、公式与结论</h2>
+<p><strong>1. Lagrange 插值</strong></p>
+<p align="center">L_i(x)=∏_{j=0,j≠i}^n (x-x_j)/(x_i-x_j)，P_n(x)=Σ_{i=0}^n y_i L_i(x)。</p>
+<p align="center">余项：R_n(x)=f(x)-P_n(x)=f^{(n+1)}(ξ)/(n+1)!·ω_{n+1}(x)，ω_{n+1}(x)=∏_{i=0}^n(x-x_i)。</p>
+<p><strong>2. 差商与 Newton 插值</strong></p>
+<p align="center">一阶差商：f[x_i,x_j]=(f(x_j)-f(x_i))/(x_j-x_i)。</p>
+<p align="center">k 阶差商：f[x_i,…,x_{i+k}]=(f[x_{i+1},…,x_{i+k}]-f[x_i,…,x_{i+k-1}])/(x_{i+k}-x_i)。</p>
+<p align="center">N_n(x)=f(x_0)+f[x_0,x_1](x-x_0)+…+f[x_0,…,x_n]∏_{j=0}^{n-1}(x-x_j)。</p>
+<p align="center">差商与节点次序无关；实际计算用差商表。</p>
+<p><strong>3. 等距节点差分</strong></p>
+<p align="center">前插：x=x_0+th，N_n(x)=Σ_{k=0}^n C(t,k)Δ^k f_0，C(t,k)=t(t-1)…(t-k+1)/k!。</p>
+<p align="center">后插：x=x_n+th，N_n(x)=Σ_{k=0}^n C(t+k-1,k)∇^k f_n。</p>
+<p><strong>4. Neville 递推</strong></p>
+<p align="center">P_{i,0}(x)=f(x_i)；P_{i,k}(x)=((x-x_{i+k})P_{i,k-1}(x)-(x-x_i)P_{i+1,k-1}(x))/(x_i-x_{i+k})。</p>
+<h2 id="sec-48">三、易错提醒</h2>
+<ul>
+<li>
+<p>Lagrange 基函数要满足 L_i(x_j)=δ_{ij}；写分母时注意 x_i-x_j 的顺序，否则符号会反。</p>
+</li>
+<li>
+<p>差商表的对角线才是 Newton 公式的系数；不要把整列都代进去。</p>
+</li>
+<li>
+<p>等距前插用 x_0 起算，后插用 x_n 起算；t=(x-x_0)/h 或 t=(x-x_n)/h，别混。</p>
+</li>
+<li>
+<p>插值余项中的 ξ 与被插值点 x 有关，不能随便取端点；估计时取 |f^{(n+1)}| 的上界。</p>
+</li>
+<li>
+<p>高次插值不一定更准确：等距节点增多可能出现 Runge 现象（见专题7）。</p>
+</li>
+</ul>
+<h2 id="sec-49">四、例题（3 道）</h2>
+<h3 id="sec-50">例6.1　Lagrange 插值求近似值（基础）</h3>
+<blockquote>
+<p><strong>题目</strong> 已知 √100=10，√121=11，√144=12。用二次 Lagrange 插值求 √115 的近似值，并给出误差限。</p>
+</blockquote>
+<p><strong>解：</strong> （1）取节点 x_0=100，x_1=121，x_2=144，y_0=10，y_1=11，y_2=12，x=115。</p>
+<p>（2）计算基函数：</p>
+<p align="center">L_0(115)=(115-121)(115-144)/((100-121)(100-144))=174/924≈0.1883117；</p>
+<p align="center">L_1(115)=(115-100)(115-144)/((121-100)(121-144))=435/483≈0.9006211；</p>
+<p align="center">L_2(115)=(115-100)(115-121)/((144-100)(144-121))=-90/1012≈-0.0889328。</p>
+<p>（3）代入：</p>
+<p align="center">P_2(115)≈10×0.1883117+11×0.9006211+12×(-0.0889328)≈10.7227555。</p>
+<p>（4）误差限：</p>
+<p align="center">f(x)=x^(1/2)，f'''(x)=3/(8x^(5/2))，在 [100,144] 上 |f'''(x)|≤3/(8×100^(5/2))=3.75×10^(-6)。</p>
+<p align="center">ω_3(115)=(115-100)(115-121)(115-144)=2610。</p>
+<p align="center">|R_2(115)|≤(3.75×10^(-6)/6)×2610≈1.63×10^(-3)。</p>
+<blockquote>
+<p><strong>答案</strong> √115≈10.7228，误差不超过 1.63×10^(-3)；实际误差约为 -1.05×10^(-3)。</p>
+</blockquote>
+<h3 id="sec-51">例6.2　Newton 插值与差商表（综合）</h3>
+<blockquote>
+<p><strong>题目</strong> 已知 f(x)=1/x 在节点 1,2,3,4 处的函数值。作差商表，写出三次 Newton 插值多项式，并求 f(2.5) 的近似值及余项界。</p>
+</blockquote>
+<p><strong>解：</strong> （1）差商表：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>x_i</th>
+<th>f_i</th>
+<th>一阶差商</th>
+<th>二阶差商</th>
+<th>三阶差商</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>2</td>
+<td>1/2</td>
+<td>-1/2</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>3</td>
+<td>1/3</td>
+<td>-1/6</td>
+<td>1/6</td>
+<td>—</td>
+</tr>
+<tr>
+<td>4</td>
+<td>1/4</td>
+<td>-1/12</td>
+<td>1/24</td>
+<td>-1/24</td>
+</tr>
+</tbody>
+</table></div>
+<p>（2）Newton 插值多项式：</p>
+<p align="center">N_3(x)=1-(1/2)(x-1)+(1/6)(x-1)(x-2)-(1/24)(x-1)(x-2)(x-3)。</p>
+<p>（3）代入 x=2.5：</p>
+<p align="center">N_3(2.5)=1-(1/2)(1.5)+(1/6)(1.5)(0.5)-(1/24)(1.5)(0.5)(-0.5)=0.390625。</p>
+<p>（4）余项界：</p>
+<p align="center">f^{(4)}(x)=24/x^5≤24，|ω_4(2.5)|=|1.5×0.5×(-0.5)×(-1.5)|=0.5625。</p>
+<p align="center">|R_3(2.5)|≤(24/24)×0.5625=0.5625。</p>
+<blockquote>
+<p><strong>答案</strong> N_3(2.5)=0.390625；真实值 1/2.5=0.4，误差为 -0.009375，余项界 0.5625（界较松）。</p>
+</blockquote>
+<h3 id="sec-52">例6.3　等距节点的前插与后插（提升）</h3>
+<blockquote>
+<p><strong>题目</strong> 设 f(x)=x^3，取节点 0,1,2,3,4。用 Newton 前插公式求 f(1.5)，用后插公式求 f(3.5)，并说明为什么结果精确。</p>
+</blockquote>
+<p><strong>解：</strong> （1）前插差分表：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>x</th>
+<th>f</th>
+<th>Δf</th>
+<th>Δ²f</th>
+<th>Δ³f</th>
+<th>Δ⁴f</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>6</td>
+<td>6</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>7</td>
+<td>12</td>
+<td>6</td>
+<td>—</td>
+</tr>
+<tr>
+<td>2</td>
+<td>8</td>
+<td>19</td>
+<td>18</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>3</td>
+<td>27</td>
+<td>37</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>4</td>
+<td>64</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p>（2）前插：x=1.5，x_0=0，h=1，t=1.5。</p>
+<p align="center">N(1.5)=C(1.5,1)×1+C(1.5,2)×6+C(1.5,3)×6+C(1.5,4)×0</p>
+<p align="center">=1.5+2.25-0.375=3.375。</p>
+<p>（3）后插：x=3.5，x_4=4，h=1，t=(3.5-4)=-0.5；所需后向差分为</p>
+<p align="center">∇f_4=37，∇²f_4=18，∇³f_4=6，∇⁴f_4=0。</p>
+<p align="center">N(3.5)=64+C(-0.5,1)×37+C(0.5,2)×18+C(1.5,3)×6</p>
+<p align="center">=64-18.5-2.25-0.375=42.875。</p>
+<p>（4）因为 f(x)=x^3 是三次多项式，四阶差分为 0，三次 Newton 插值对任意点都精确（在精确运算下）。</p>
+<blockquote>
+<p><strong>答案</strong> f(1.5)=3.375，f(3.5)=42.875；两者都与真值一致，原因如上。</p>
+</blockquote>
+<h1 id="sec-53">专题7｜Hermite、分段插值与三次样条</h1>
+<blockquote>
+<p><strong>提示</strong> 对应课件：第五章分段插值。重点是高次插值的 Runge 现象、分段线性误差、三次 Hermite 插值，以及三次样条的“三弯矩/三转角”方程和边界条件。</p>
+</blockquote>
+<h2 id="sec-54">一、知识框架</h2>
+<ul>
+<li>
+<p><strong>Runge 现象</strong>：等距节点上高次 Lagrange 插值在区间端部可能剧烈振荡；增加节点次数不一定提高精度。</p>
+</li>
+<li>
+<p><strong>分段线性插值</strong>：每段用直线连接；整体连续，计算简单，误差 O(h²)。</p>
+</li>
+<li>
+<p><strong>分段三次 Hermite</strong>：每段用两端函数值和一阶导数构造三次多项式；整体函数和一阶导数连续，误差 O(h⁴)。</p>
+</li>
+<li>
+<p><strong>三次样条</strong>：整体二阶导数连续的分段三次多项式；再加两个边界条件确定唯一解。</p>
+</li>
+<li>
+<p><strong>三弯矩法</strong>：以节点二阶导数 M_i 为未知量；<strong>三转角法</strong>：以节点一阶导数 m_i 为未知量。</p>
+</li>
+<li>
+<p><strong>边界条件</strong>：第一类给端点一阶导数；第二类给端点二阶导数；第三类为周期边界；自然边界 M_0=M_n=0。</p>
+</li>
+</ul>
+<h2 id="sec-55">二、公式与结论</h2>
+<p><strong>1. 分段线性插值</strong></p>
+<p align="center">在 [x_i,x_{i+1}] 上：I_h(x)=y_i (x_{i+1}-x)/h_i+y_{i+1}(x-x_i)/h_i。</p>
+<p align="center">|f(x)-I_h(x)|≤(h^2/8)max|f''(x)|，h=max h_i。</p>
+<p><strong>2. 三次 Hermite 插值</strong></p>
+<p align="center">t=(x-x_0)/h，H_3(x)=y_0(1+2t)(1-t)^2+y_1 t^2(3-2t)+h y_0' t(1-t)^2+h y_1' t^2(t-1)。</p>
+<p align="center">余项：R_3(x)=f^{(4)}(ξ)/4!·(x-x_0)^2(x-x_1)^2；区间上 |R_3|≤h^4/384·max|f^{(4)}|。</p>
+<p><strong>3. 三次样条的三弯矩方程</strong></p>
+<p align="center">设 h_i=x_{i+1}-x_i，M_i=S''(x_i)，则对 i=1,…,n-1：</p>
+<p align="center">μ_i M_{i-1}+2M_i+λ_i M_{i+1}=d_i，</p>
+<p align="center">μ_i=h_{i-1}/(h_{i-1}+h_i)，λ_i=h_i/(h_{i-1}+h_i)，</p>
+<p align="center">d_i=6/(h_{i-1}+h_i)·[(y_{i+1}-y_i)/h_i-(y_i-y_{i-1})/h_{i-1}]。</p>
+<p align="center">边界：第一类给 S'(x_0),S'(x_n)；第二类给 M_0,M_n；自然边界 M_0=M_n=0；第三类为周期条件。</p>
+<p align="center">求得 M_i 后，在 [x_i,x_{i+1}] 上：</p>
+<p align="center">S_i(x)=M_i (x_{i+1}-x)^3/(6h_i)+M_{i+1}(x-x_i)^3/(6h_i)</p>
+<p align="center">+(y_i-M_i h_i^2/6)(x_{i+1}-x)/h_i+(y_{i+1}-M_{i+1}h_i^2/6)(x-x_i)/h_i。</p>
+<p><strong>4. 三转角方程</strong></p>
+<p align="center">若 m_i=S'(x_i)，则对 i=1,…,n-1：</p>
+<p align="center">μ_i m_{i-1}+2m_i+λ_i m_{i+1}=3(μ_i f[x_{i-1},x_i]+λ_i f[x_i,x_{i+1}])。</p>
+<p align="center">第一类边界直接给 m_0,m_n；第二类边界需再补充端点二阶导数条件。</p>
+<p><strong>5. 误差与稳定性</strong></p>
+<p align="center">|f-S|≤(1/384)M_4 h^4；|f'-S'|≤(1/24)M_4 h^3；|f''-S''|≤(3/8)M_4 h^2。</p>
+<p align="center">只要边界条件保证系数矩阵严格对角占优，三弯矩/三转角方程组稳定，可用追赶法求解。</p>
+<h2 id="sec-56">三、易错提醒</h2>
+<ul>
+<li>
+<p>Runge 现象不是“计算错误”，而是等距高次插值的固有振荡；分段低次插值或 Chebyshev 节点可缓解。</p>
+</li>
+<li>
+<p>分段 Hermite 的误差是 h^4/384，别和分段线性的 h^2/8 混用。</p>
+</li>
+<li>
+<p>三弯矩法的未知量是 M_i，三转角法的未知量是 m_i；列方程前先确认题目用哪一种。</p>
+</li>
+<li>
+<p>自然边界是 M_0=M_n=0，不是 S(x_0)=S(x_n)=0。</p>
+</li>
+<li>
+<p>求样条函数后要检查：分段表达式、节点处函数值/一阶导数/二阶导数是否连续。</p>
+</li>
+</ul>
+<h2 id="sec-57">四、例题（3 道）</h2>
+<h3 id="sec-58">例7.1　Runge 现象与分段线性误差（基础）</h3>
+<blockquote>
+<p><strong>题目</strong> 对 f(x)=1/(1+25x^2) 在 [-1,1] 上作等距 Lagrange 插值。取 x=0.95，试列出 n=2,4,6,10 时的插值结果并说明现象。若改用分段线性插值，h=0.1，给出误差限。</p>
+</blockquote>
+<p><strong>解：</strong> （1）n 次等距 Lagrange 插值（n+1 个节点）在 x=0.95 的结果：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>n</th>
+<th>L_n(0.95)</th>
+<th>误差 L_n-f</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>0.1322115</td>
+<td>0.0897712</td>
+<td>节点 [-1,0,1]</td>
+</tr>
+<tr>
+<td>4</td>
+<td>-0.1595449</td>
+<td>-0.2019852</td>
+<td>已出现负值</td>
+</tr>
+<tr>
+<td>6</td>
+<td>0.4869742</td>
+<td>0.4445339</td>
+<td>振荡加剧</td>
+</tr>
+<tr>
+<td>10</td>
+<td>1.9236311</td>
+<td>1.8811908</td>
+<td>严重偏离</td>
+</tr>
+</tbody>
+</table></div>
+<p>真值 f(0.95)=1/(1+25×0.95^2)=0.0424403。</p>
+<p>（2）现象：随着等距节点增多，插值多项式在端点附近急剧振荡，误差不但不减小反而增大，这就是 Runge 现象。</p>
+<p>（3）分段线性误差：f''(x)=50(75x^2-1)/(1+25x^2)^3，在 [-1,1] 上 |f''(x)|≤50。</p>
+<p align="center">|f-I_h|≤h^2/8·max|f''|=0.1^2/8×50=0.0625。</p>
+<blockquote>
+<p><strong>答案</strong> 等距高次插值在 x=0.95 处严重振荡；分段线性 h=0.1 时误差不超过 0.0625，且不会随节点次数增加而发散。</p>
+</blockquote>
+<h3 id="sec-59">例7.2　三次 Hermite 插值（综合）</h3>
+<blockquote>
+<p><strong>题目</strong> 已知 f(0)=1，f(1)=e，f'(0)=1，f'(1)=e。用三次 Hermite 插值求 f(0.5) 的近似值，并给出误差界。</p>
+</blockquote>
+<p><strong>解：</strong> （1）取 x_0=0，x_1=1，h=1，y_0=1，y_1=e，y_0'=1，y_1'=e，t=0.5。</p>
+<p>（2）代入 Hermite 公式：</p>
+<p align="center">H_3(0.5)=1·(1+2×0.5)(1-0.5)^2+e·0.5^2(3-2×0.5)</p>
+<p align="center">+1·0.5(1-0.5)^2+e·0.5^2(0.5-1)</p>
+<p align="center">=0.5+0.5e+0.125-0.125e=0.625+0.375e≈1.6443557。</p>
+<p>（3）误差界：</p>
+<p align="center">f^{(4)}(x)=e^x，在 [0,1] 上最大值为 e；|x^2(x-1)^2|在 x=0.5 处取最大 1/16。</p>
+<p align="center">|R_3|≤(e/24)×1/16=e/384≈0.00708。</p>
+<blockquote>
+<p><strong>答案</strong> f(0.5)≈1.64436；真实值 √e≈1.64872，误差约 0.00437，不超过 0.00708。</p>
+</blockquote>
+<h3 id="sec-60">例7.3　自然三次样条（提升）</h3>
+<blockquote>
+<p><strong>题目</strong> 已知 (0,0),(1,1),(2,0)，求自然三次样条 S(x)，并计算 S(0.5)、S'(0.5)、S''(0.5)。</p>
+</blockquote>
+<p><strong>解：</strong> （1）h_0=h_1=1，自然边界 M_0=M_2=0。对内部节点 i=1：</p>
+<p align="center">μ_1=λ_1=1/2，d_1=6( (-1)-1 )/(1+1)=-6。</p>
+<p align="center">(1/2)M_0+2M_1+(1/2)M_2=-6  ⇒  M_1=-3。</p>
+<p>（2）分段写出：</p>
+<p align="center">S_1(x)=-0.5x^3+1.5x（0≤x≤1）；</p>
+<p align="center">S_2(x)=-0.5(2-x)^3+1.5(2-x)（1≤x≤2）。</p>
+<p>（3）在 x=0.5：</p>
+<p align="center">S(0.5)=-0.5×0.5^3+1.5×0.5=0.6875；</p>
+<p align="center">S'(0.5)=-1.5×0.5^2+1.5=1.125；</p>
+<p align="center">S''(0.5)=-3×0.5=-1.5。</p>
+<p>（4）检查：S_1(1)=S_2(1)=1，S_1'(1)=S_2'(1)=0，S_1''(1)=S_2''(1)=-3，满足连续性；S''(0)=S''(2)=0，满足自然边界。</p>
+<blockquote>
+<p><strong>答案</strong> S(0.5)=0.6875，S'(0.5)=1.125，S''(0.5)=-1.5。</p>
+</blockquote>
+<h1 id="sec-61">专题8｜数值积分</h1>
+<blockquote>
+<p><strong>提示</strong> 对应课件：第七章数值积分。重点是 Simpson 公式的构造与代数精度、复化梯形/Simpson 公式、Romberg 加速和 Gauss 求积；计算题要会列表、会递推。</p>
+</blockquote>
+<h2 id="sec-62">一、知识框架</h2>
+<ul>
+<li>
+<p><strong>机械求积</strong>：用节点函数值的加权和近似积分；代数精度是“对多少次多项式精确”的指标。</p>
+</li>
+<li>
+<p><strong>Newton-Cotes 公式</strong>：等距节点的插值型求积；n 为偶数时代数精度至少 n+1。</p>
+</li>
+<li>
+<p><strong>Simpson 公式</strong>：抛物线公式，代数精度 3；复化后误差 O(h⁴)。</p>
+</li>
+<li>
+<p><strong>复化公式</strong>：把区间等分，分段用低阶公式；表格题常考复化梯形和复化 Simpson。</p>
+</li>
+<li>
+<p><strong>Romberg 加速</strong>：用 Richardson 外推把梯形公式的误差阶逐步提高。</p>
+</li>
+<li>
+<p><strong>Gauss 求积</strong>：节点和权都待定，n+1 个节点可达到 2n+1 次代数精度；稳定，适合光滑函数。</p>
+</li>
+</ul>
+<h2 id="sec-63">二、公式与结论</h2>
+<p><strong>1. 机械求积与代数精度</strong></p>
+<p align="center">I≈Σ_{i=0}^n A_i f(x_i)。若对 1,x,…,x^m 都精确，对 x^{m+1} 不精确，则代数精度为 m。</p>
+<p align="center">n+1 个节点、n 为偶数时，Newton-Cotes 公式的代数精度至少 n+1。</p>
+<p><strong>2. 梯形与 Simpson 公式</strong></p>
+<p align="center">梯形：I≈(b-a)/2·[f(a)+f(b)]，误差 -(b-a)^3/12·f''(ξ)。</p>
+<p align="center">Simpson：I≈(b-a)/6·[f(a)+4f((a+b)/2)+f(b)]，误差 -(b-a)^5/2880·f^{(4)}(ξ)。</p>
+<p><strong>3. 复化公式</strong></p>
+<p align="center">复化梯形（n 等分，h=(b-a)/n）：T_n=h/2·[f_0+2Σ_{i=1}^{n-1}f_i+f_n]，误差 -(b-a)h^2/12·f''(ξ)。</p>
+<p align="center">复化 Simpson（n 为偶数，h=(b-a)/n）：</p>
+<p align="center">S_n=h/3·[f_0+4(f_1+f_3+…+f_{n-1})+2(f_2+f_4+…+f_{n-2})+f_n]。</p>
+<p align="center">误差：-(b-a)h^4/180·f^{(4)}(ξ)。</p>
+<p><strong>4. 变步长梯形递推</strong></p>
+<p align="center">T_{2n}=(1/2)T_n+(h/2)Σ_{k=0}^{n-1}f(x_{k+1/2})，其中 h=(b-a)/n 为旧步长。</p>
+<p><strong>5. Romberg 表</strong></p>
+<p align="center">R_{k,0}=T_{2^k}；R_{k,j}=(4^j R_{k,j-1}-R_{k-1,j-1})/(4^j-1)，j=1,…,k。</p>
+<p><strong>6. Gauss-Legendre 求积</strong></p>
+<p align="center">在 [-1,1] 上：∫_{-1}^1 f(x)dx≈Σ_{i=0}^n A_i f(x_i)，代数精度 2n+1。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>点数</th>
+<th>[-1,1] 的节点</th>
+<th>[-1,1] 的权重</th>
+<th>[0,1] 的节点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>-1/√3, 1/√3</td>
+<td>1, 1</td>
+<td>(1∓1/√3)/2</td>
+</tr>
+<tr>
+<td>3</td>
+<td>-√(3/5), 0, √(3/5)</td>
+<td>5/9, 8/9, 5/9</td>
+<td>(1∓√(3/5))/2, 1/2</td>
+</tr>
+</tbody>
+</table></div>
+<p align="center">区间变换：x=(b-a)/2·t+(a+b)/2，∫_a^b f(x)dx=(b-a)/2·∫_{-1}^1 f((b-a)t/2+(a+b)/2)dt。</p>
+<h2 id="sec-64">三、易错提醒</h2>
+<ul>
+<li>
+<p>Simpson 公式要求区间中点，别漏掉 f((a+b)/2) 的系数 4。</p>
+</li>
+<li>
+<p>复化 Simpson 公式中的 n 必须为偶数；题目给奇数等分时，不能直接套。</p>
+</li>
+<li>
+<p>复化梯形误差 O(h²)，复化 Simpson 误差 O(h⁴)，Cotes O(h⁶)；h 的定义都是 (b-a)/n。</p>
+</li>
+<li>
+<p>Romberg 表中第一列是梯形值，后面才是加速值；不要用错递推方向。</p>
+</li>
+<li>
+<p>Gauss 节点和权重是区间 [-1,1] 的；换到 [a,b] 必须做变量代换，权重还要乘 (b-a)/2。</p>
+</li>
+</ul>
+<h2 id="sec-65">四、例题（3 道）</h2>
+<h3 id="sec-66">例8.1　构造 Simpson 公式（基础）</h3>
+<blockquote>
+<p><strong>题目</strong> 求形如 ∫_0^1 f(x)dx≈A f(0)+B f(1/2)+C f(1) 的求积公式，使其代数精度尽可能高，并求其代数精度。</p>
+</blockquote>
+<p><strong>解：</strong> （1）令公式对 f=1,x,x^2 精确：</p>
+<p align="center">f=1：A+B+C=1；</p>
+<p align="center">f=x：B/2+C=1/2；</p>
+<p align="center">f=x^2：B/4+C=1/3。</p>
+<p>（2）解方程组：</p>
+<p>第二式减第三式，得 B/4=1/2-1/3=1/6，故 B=2/3；</p>
+<p>代入第二式，得 1/3+C=1/2，故 C=1/6；</p>
+<p>再由第一式，得 A=1-B-C=1/6。</p>
+<p>所以公式为</p>
+<p align="center">∫_0^1 f(x)dx≈(1/6)f(0)+(2/3)f(1/2)+(1/6)f(1)。</p>
+<p>（3）验证代数精度：</p>
+<p>f=1, x, x^2 已精确；f=x^3 时右边 = (2/3)(1/8)+(1/6)=1/12+1/6=1/4，左边 =1/4，也精确；</p>
+<p>f=x^4 时右边 = (2/3)(1/16)+(1/6)=1/24+1/6=5/24，左边=1/5，不精确。</p>
+<p>故代数精度为 3。</p>
+<blockquote>
+<p><strong>答案</strong> A=C=1/6，B=2/3；该公式即 Simpson 公式，代数精度为 3。</p>
+</blockquote>
+<h3 id="sec-67">例8.2　Romberg 求积（综合）</h3>
+<blockquote>
+<p><strong>题目</strong> 用 Romberg 算法计算 ∫_0^1 e^x dx，列出 k=0,1,2,3 的 Romberg 表，并估计精度。</p>
+</blockquote>
+<p><strong>解：</strong> （1）梯形值（h=1,1/2,1/4,1/8）：</p>
+<p align="center">T_1=(1+e)/2≈1.859140914；</p>
+<p align="center">T_2≈1.753931092；</p>
+<p align="center">T_4≈1.727221905；</p>
+<p align="center">T_8≈1.720518592。</p>
+<p>（2）Romberg 表：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>k</th>
+<th>T</th>
+<th>S</th>
+<th>C</th>
+<th>R</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>1.859140914</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1.753931092</td>
+<td>1.718861152</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>2</td>
+<td>1.727221905</td>
+<td>1.718318842</td>
+<td>1.718282688</td>
+<td>—</td>
+</tr>
+<tr>
+<td>3</td>
+<td>1.720518592</td>
+<td>1.718284155</td>
+<td>1.718281842</td>
+<td>1.718281829</td>
+</tr>
+</tbody>
+</table></div>
+<p>（3）真值 e-1=1.718281828。最后一项误差约为 3×10^(-10)，已非常高精度。</p>
+<blockquote>
+<p><strong>答案</strong> ∫_0^1 e^x dx≈1.718281829；Romberg 加速后误差约为 10^(-10) 量级。</p>
+</blockquote>
+<h3 id="sec-68">例8.3　Gauss 求积与精度（提升）</h3>
+<blockquote>
+<p><strong>题目</strong> 用两点和三点 Gauss-Legendre 公式计算 ∫_0^1 dx/(1+x)，并与 ln2 比较。</p>
+</blockquote>
+<p><strong>解：</strong> （1）两点公式：节点 t=±1/√3，权重 1,1；变换到 [0,1] 后 x_{1,2}=(1∓1/√3)/2，权重均为 1/2。</p>
+<p align="center">x_1≈0.2113249，x_2≈0.7886751；</p>
+<p align="center">I_2≈0.5[1/(1+x_1)+1/(1+x_2)]=9/13≈0.692307692。</p>
+<p>（2）三点公式：节点 t=-√(3/5),0,√(3/5)，权重 5/9,8/9,5/9；变换后权重为 5/18,8/18,5/18，节点为 (1∓√(3/5))/2 和 1/2。</p>
+<p align="center">I_3≈(5/18)[1/(1+x_1)+1/(1+x_3)]+(8/18)/(1.5)≈0.693121693。</p>
+<p>（3）比较：ln2≈0.693147181。</p>
+<p align="center">I_2-ln2≈-8.39×10^(-4)；I_3-ln2≈-2.55×10^(-5)。</p>
+<blockquote>
+<p><strong>答案</strong> 两点公式得 9/13≈0.692308，三点公式得 0.693122；三点公式更精确，符合 Gauss 公式代数精度随点数增加的规律。</p>
+</blockquote>
+<h1 id="sec-69">专题9｜数值微分</h1>
+<blockquote>
+<p><strong>提示</strong> 对应课件：第八章数值微分。重点是差分公式及误差阶、三点公式、Richardson 外推和步长选择；B 级考试以“给函数值求导数近似、估计误差”为主。</p>
+</blockquote>
+<h2 id="sec-70">一、知识框架</h2>
+<ul>
+<li>
+<p><strong>差分公式</strong>：用相邻点函数值差商代替导数；向前/向后一阶，中心二阶。</p>
+</li>
+<li>
+<p><strong>三点公式</strong>：用三个节点构造二次插值多项式再求导；一阶、二阶都有 O(h²) 精度。</p>
+</li>
+<li>
+<p><strong>利用数值积分求导</strong>：对 f' 在小区间上积分，用 Simpson 公式导出三对角方程组。</p>
+</li>
+<li>
+<p><strong>三次样条求导</strong>：样条函数本身二阶连续，求导后得到较光滑的导数近似。</p>
+</li>
+<li>
+<p><strong>Richardson 外推</strong>：用两个步长的中心差分组合，消去 h² 项，得到 O(h⁴)。</p>
+</li>
+<li>
+<p><strong>步长选择</strong>：步长太小，舍入误差增大；步长太大，截断误差增大；存在“最优步长”。</p>
+</li>
+</ul>
+<h2 id="sec-71">二、公式与结论</h2>
+<p><strong>1. 一阶差分</strong></p>
+<p align="center">向前：f'(x)≈[f(x+h)-f(x)]/h，误差 O(h)。</p>
+<p align="center">向后：f'(x)≈[f(x)-f(x-h)]/h，误差 O(h)。</p>
+<p align="center">中心：f'(x)≈[f(x+h)-f(x-h)]/(2h)，误差 O(h^2)。</p>
+<p><strong>2. 三点公式</strong></p>
+<p align="center">f'(x_i)≈[f_{i+1}-f_{i-1}]/(2h)，误差 -h^2/6·f'''(ξ)。</p>
+<p align="center">f''(x_i)≈[f_{i+1}-2f_i+f_{i-1}]/h^2，误差 -h^2/12·f^{(4)}(ξ)。</p>
+<p><strong>3. 利用数值积分求导</strong></p>
+<p align="center">由 ∫_{x_{i-1}}^{x_{i+1}} f'(x)dx=f_{i+1}-f_{i-1}，用 Simpson 公式：</p>
+<p align="center">m_{i-1}+4m_i+m_{i+1}=3(f_{i+1}-f_{i-1})/h。</p>
+<p align="center">这是三对角严格对角占优方程组，可用追赶法求解。</p>
+<p><strong>4. 三次样条求导</strong></p>
+<p align="center">在节点处：S'(x_i)=m_i，S''(x_i)=M_i；每一段对三次多项式直接求导。</p>
+<p align="center">一阶导数误差 O(h^3)，二阶导数误差 O(h^2)（在光滑函数条件下）。</p>
+<p><strong>5. Richardson 外推</strong></p>
+<p align="center">中心差分 D(h) 的误差为 O(h^2)，则 R=(4D(h/2)-D(h))/3 的误差为 O(h^4)。</p>
+<p align="center">一般地，若 D(h) 误差为 O(h^p)，则 R=(2^p D(h/2)-D(h))/(2^p-1) 可提高一阶。</p>
+<p><strong>6. 最优步长</strong></p>
+<p align="center">中心差分：总误差约 M h^2/6+ε/h，最优 h≈(3ε/M)^(1/3)。</p>
+<p align="center">向前差分：总误差约 M_2 h/2+ε/h，最优 h≈√(2ε/M_2)。</p>
+<h2 id="sec-72">三、易错提醒</h2>
+<ul>
+<li>
+<p>向前/向后差分是一阶，中心差分是二阶；不要看到“中心”就以为误差是 O(h³)。</p>
+</li>
+<li>
+<p>三点公式求二阶导数时，分母是 h^2，分子是 f_{i+1}-2f_i+f_{i-1}，别丢负号。</p>
+</li>
+<li>
+<p>Richardson 外推的系数是 4，不是 2；分母是 3。</p>
+</li>
+<li>
+<p>用数值积分求导时，得到的是节点导数的近似值，需要解三对角方程组，不是直接代公式。</p>
+</li>
+<li>
+<p>步长不是越小越好；实际计算要兼顾截断误差和舍入误差。</p>
+</li>
+</ul>
+<h2 id="sec-73">四、例题（3 道）</h2>
+<h3 id="sec-74">例9.1　向前、向后与中心差分（基础）</h3>
+<blockquote>
+<p><strong>题目</strong> 取 h=0.1，用向前、向后、中心差分计算 f(x)=ln x 在 x=2 处的一阶导数，并比较误差。</p>
+</blockquote>
+<p><strong>解：</strong> （1）函数值：</p>
+<p align="center">ln1.9≈0.6418539，ln2≈0.6931472，ln2.1≈0.7419373。</p>
+<p>（2）三种差分：</p>
+<p align="center">向前：D_+=(0.7419373-0.6931472)/0.1=0.4879016；</p>
+<p align="center">向后：D_-=(0.6931472-0.6418539)/0.1=0.5129329；</p>
+<p align="center">中心：D_0=(0.7419373-0.6418539)/0.2=0.5004173。</p>
+<p>（3）真值 f'(2)=1/2=0.5，误差分别为：</p>
+<p align="center">e_+=-0.0120984，e_-=+0.0129329，e_0=+0.0004173。</p>
+<p>（4）误差界（可选）：</p>
+<p align="center">|e_+|≤h/2·max_{[2,2.1]}|f''|≤0.05×0.25=0.0125；</p>
+<p align="center">|e_0|≤h^2/6·max_{[1.9,2.1]}|f'''|≤0.01/6×2/1.9^3≈4.86×10^(-4)。</p>
+<blockquote>
+<p><strong>答案</strong> 向前 0.487902，向后 0.512933，中心 0.500417；中心差分误差最小，符合 O(h²) 的精度。</p>
+</blockquote>
+<h3 id="sec-75">例9.2　三点公式求一阶、二阶导数（综合）</h3>
+<blockquote>
+<p><strong>题目</strong> 取 h=0.1，用三点公式计算 f(x)=x^4 在 x=1 处的一阶、二阶导数，并给出误差界。</p>
+</blockquote>
+<p><strong>解：</strong> （1）函数值：</p>
+<p align="center">f(0.9)=0.6561，f(1)=1，f(1.1)=1.4641。</p>
+<p>（2）一阶导数：</p>
+<p align="center">f'(1)≈[f(1.1)-f(0.9)]/(2×0.1)=(1.4641-0.6561)/0.2=4.04。</p>
+<p>真值 4，误差 0.04；误差界为</p>
+<p align="center">|e|≤h^2/6·max_{[0.9,1.1]}|f'''(x)|=0.01/6×24×1.1=0.044。</p>
+<p>（3）二阶导数：</p>
+<p align="center">f''(1)≈[f(1.1)-2f(1)+f(0.9)]/0.1^2=(1.4641-2+0.6561)/0.01=12.02。</p>
+<p>真值 12，误差 0.02；误差界为</p>
+<p align="center">|e|≤h^2/12·max|f^{(4)}|=0.01/12×24=0.02。</p>
+<blockquote>
+<p><strong>答案</strong> f'(1)≈4.04（误差 0.04），f''(1)≈12.02（误差 0.02），均在误差界内。</p>
+</blockquote>
+<h3 id="sec-76">例9.3　Richardson 外推（提升）</h3>
+<blockquote>
+<p><strong>题目</strong> 用中心差分计算 f(x)=e^x 在 x=1 处的导数，取 h=0.2,0.1,0.05，并用 h=0.2 和 h=0.1 的结果作 Richardson 外推，比较误差。</p>
+</blockquote>
+<p><strong>解：</strong> （1）中心差分：</p>
+<p align="center">D(0.2)=[e^{1.2}-e^{0.8}]/0.4≈2.736439986；</p>
+<p align="center">D(0.1)=[e^{1.1}-e^{0.9}]/0.2≈2.722814564；</p>
+<p align="center">D(0.05)=[e^{1.05}-e^{0.95}]/0.1≈2.719414587。</p>
+<p>真值 f'(1)=e≈2.718281828。</p>
+<p>（2）误差：</p>
+<p align="center">D(0.2)-e≈1.8158×10^(-2)，D(0.1)-e≈4.5327×10^(-3)，D(0.05)-e≈1.1328×10^(-3)。</p>
+<p>（3）Richardson 外推：</p>
+<p align="center">R=(4D(0.1)-D(0.2))/3≈2.718272757。</p>
+<p align="center">R-e≈-9.07×10^(-6)，比 D(0.1) 的误差小约 500 倍。</p>
+<blockquote>
+<p><strong>答案</strong> 中心差分误差 O(h²)，外推后 R≈2.718272757，误差约 -9.1×10^(-6)，精度提高到 O(h⁴)。</p>
+</blockquote>
+<h1 id="sec-77">附录A｜考前速查表</h1>
+<h2 id="sec-78">A.1 误差与方程求根</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>主题</th>
+<th>必背结论</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>误差</td>
+<td>绝对误差 e=x-x<em>；相对误差 e/x</em>；有效数字：|x-x*|≤0.5×10^(m-n)；函数误差 |δy|≈Σ|∂f/∂x_i|·|δx_i|。</td>
+</tr>
+<tr>
+<td>二分法</td>
+<td>f(a)f(b)&lt;0；|x_k-x*|≤(b-a)/2^(k+1)；k≥log_2((b-a)/ε)-1。</td>
+</tr>
+<tr>
+<td>不动点</td>
+<td>g([a,b])⊂[a,b]，|g'|≤L&lt;1；|x_k-x*|≤L/(1-L)|x_k-x_{k-1}|。</td>
+</tr>
+<tr>
+<td>Newton</td>
+<td>x_{k+1}=x_k-f/f'；局部二阶收敛；重根时改 x_{k+1}=x_k-m f/f'。</td>
+</tr>
+<tr>
+<td>弦截法</td>
+<td>x_{k+1}=x_k-f_k(x_k-x_{k-1})/(f_k-f_{k-1})；收敛阶约 1.618。</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="sec-79">A.2 范数、条件数与线性方程组</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>主题</th>
+<th>必背结论</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>范数</td>
+<td>‖x‖₁=Σ|x_i|；‖x‖₂=√Σx_i²；‖x‖∞=max|x_i|；‖A‖₁=最大列和；‖A‖∞=最大行和；‖A‖₂=σ_{max}(A)。</td>
+</tr>
+<tr>
+<td>谱半径</td>
+<td>ρ(A)=max|λ_i|；ρ(A)≤‖A‖；迭代收敛 ⇔ ρ(B)&lt;1。</td>
+</tr>
+<tr>
+<td>条件数</td>
+<td>cond(A)=‖A‖‖A^{-1}‖；cond₂(A)=λ_{max}/λ_{min}（A 对称正定）；cond≥1。</td>
+</tr>
+<tr>
+<td>Gauss</td>
+<td>列主元选当前列绝对值最大；消元后回代；O(n^3)。</td>
+</tr>
+<tr>
+<td>LU</td>
+<td>A=LU；Ly=b 前代，Ux=y 回代；Doolittle 的 L 对角元为 1。</td>
+</tr>
+<tr>
+<td>Cholesky</td>
+<td>A 对称正定，A=LL^T；l_{ii}=√(a_{ii}-Σl_{ik}^2)；O(n^3/3)。</td>
+</tr>
+<tr>
+<td>追赶法</td>
+<td>三对角；c_i'=c_i/(b_i-a_i c_{i-1}')；d_i'=(d_i-a_i d_{i-1}')/(b_i-a_i c_{i-1}')；O(n)。</td>
+</tr>
+<tr>
+<td>Jacobi</td>
+<td>B_J=D^{-1}(L+U)；严格对角占优则收敛；用旧值。</td>
+</tr>
+<tr>
+<td>GS</td>
+<td>B_{GS}=(D-L)^{-1}U；严格对角占优或 A 对称正定则收敛；用最新值。</td>
+</tr>
+<tr>
+<td>SOR</td>
+<td>B_{SOR}=(D-ωL)^{-1}((1-ω)D+ωU)；A 对称正定时 0&lt;ω&lt;2；ω=1 为 GS。</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="sec-80">A.3 插值与数值积分</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>主题</th>
+<th>必背结论</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lagrange</td>
+<td>L_i=∏(x-x_j)/(x_i-x_j)；余项 f^{(n+1)}(ξ)/(n+1)!·ω_{n+1}(x)。</td>
+</tr>
+<tr>
+<td>Newton</td>
+<td>差商表对角线为系数；N_n=f_0+f<a href="x-x_0">x_0,x_1</a>+…；差商与节点次序无关。</td>
+</tr>
+<tr>
+<td>前插/后插</td>
+<td>x=x_0+th，ΣC(t,k)Δ^k f_0；x=x_n+th，ΣC(t+k-1,k)∇^k f_n。</td>
+</tr>
+<tr>
+<td>Hermite</td>
+<td>H_3=两端函数值+两端一阶导数；误差 h^4/384·M_4。</td>
+</tr>
+<tr>
+<td>分段线性</td>
+<td>误差 h^2/8·M_2；Runge 现象用分段低次或 Chebyshev 节点缓解。</td>
+</tr>
+<tr>
+<td>样条</td>
+<td>三弯矩：μ_i M_{i-1}+2M_i+λ_i M_{i+1}=d_i；自然边界 M_0=M_n=0；误差 O(h^4)。</td>
+</tr>
+<tr>
+<td>梯形/Simpson</td>
+<td>T=(b-a)/2[f(a)+f(b)]，误差 O(h^2)；S=(b-a)/6[f(a)+4f(mid)+f(b)]，精度 3。</td>
+</tr>
+<tr>
+<td>复化</td>
+<td>T_n 误差 -(b-a)h^2/12 f''；S_n 误差 -(b-a)h^4/180 f^{(4)}；S_n 的 n 为偶数。</td>
+</tr>
+<tr>
+<td>Romberg</td>
+<td>R_{k,j}=(4^j R_{k,j-1}-R_{k-1,j-1})/(4^j-1)；T_{2n}=T_n/2+(h/2)Σf(mid)。</td>
+</tr>
+<tr>
+<td>Gauss</td>
+<td>n+1 个节点精度 2n+1；两点节点 ±1/√3，权重 1,1；三点节点 0,±√(3/5)，权重 8/9,5/9,5/9。</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="sec-81">A.4 数值微分</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>主题</th>
+<th>必背结论</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>一阶差分</td>
+<td>向前/向后 O(h)；中心 [f(x+h)-f(x-h)]/(2h)，O(h²)。</td>
+</tr>
+<tr>
+<td>三点公式</td>
+<td>f'<em i_1="i+1">i≈(f</em>)/(2h)；f''}-f_{i-1<em i_1="i+1">i≈(f</em>)/h²；均为 O(h²)。}-2f_i+f_{i-1</td>
+</tr>
+<tr>
+<td>积分法求导</td>
+<td>m_{i-1}+4m_i+m_{i+1}=3(f_{i+1}-f_{i-1})/h；三对角，追赶法。</td>
+</tr>
+<tr>
+<td>样条求导</td>
+<td>S'(x_i)=m_i，S''(x_i)=M_i；一阶 O(h³)，二阶 O(h²)。</td>
+</tr>
+<tr>
+<td>Richardson</td>
+<td>R=(4D(h/2)-D(h))/3；中心差分从 O(h²) 提到 O(h⁴)。</td>
+</tr>
+<tr>
+<td>最优步长</td>
+<td>中心：h≈(3ε/M)^(1/3)；向前：h≈√(2ε/M_2)。</td>
+</tr>
+</tbody>
+</table></div>
+<h1 id="sec-82">附录B｜考场易错 20 条</h1>
+<ol>
+<li>
+<p>二分法先验证端点异号，再谈迭代次数。</p>
+</li>
+<li>
+<p>有效数字看“从第一个非零数字起”，不是看小数点后几位。</p>
+</li>
+<li>
+<p>相近数相减会损失有效数字，能改写先改写。</p>
+</li>
+<li>
+<p>不动点迭代要同时验证“映射到自身”和“压缩”。</p>
+</li>
+<li>
+<p>Newton 法二阶收敛是局部结论，初值不好可能失败。</p>
+</li>
+<li>
+<p>弦截法收敛阶是 1.618，不是 2。</p>
+</li>
+<li>
+<p>1-范数取最大列和，∞-范数取最大行和。</p>
+</li>
+<li>
+<p>2-范数要开 A^T A 的特征值，F-范数是元素平方和开方。</p>
+</li>
+<li>
+<p>条件数大是问题病态，不是算法不稳定。</p>
+</li>
+<li>
+<p>列主元是当前列绝对值最大，换行时增广列一起换。</p>
+</li>
+<li>
+<p>LU 的 L 是单位下三角；Cholesky 只对对称正定矩阵用。</p>
+</li>
+<li>
+<p>Jacobi 用旧值，GS 用最新值；收敛看谱半径。</p>
+</li>
+<li>
+<p>SOR 的 0&lt;ω&lt;2 是必要范围；A 对称正定时也是充分条件。</p>
+</li>
+<li>
+<p>三弯矩未知量是 M_i，三转角未知量是 m_i，不要混。</p>
+</li>
+<li>
+<p>自然边界是 M_0=M_n=0。</p>
+</li>
+<li>
+<p>复化 Simpson 的 n 必须为偶数。</p>
+</li>
+<li>
+<p>Romberg 表第一列是梯形值，后面才是加速值。</p>
+</li>
+<li>
+<p>Gauss 节点在 [-1,1] 上，换区间要乘 (b-a)/2。</p>
+</li>
+<li>
+<p>中心差分是 O(h²)，Richardson 系数是 4。</p>
+</li>
+<li>
+<p>步长不是越小越好，要兼顾截断误差和舍入误差。</p>
+</li>
+</ol>
+<h1 id="sec-83">附录C｜最后检查清单</h1>
+<ul>
+<li>
+<p>九个专题的公式是否都能默写？特别是二分次数、Newton 公式、条件数、三弯矩方程、复化 Simpson 误差、Gauss 两点/三点节点。</p>
+</li>
+<li>
+<p>二十七道例题是否都能不看解答独立完成？如果卡住，先标明是哪一步：列格式、消元、迭代、差商、积分表还是误差估计。</p>
+</li>
+<li>
+<p>是否能区分“求近似值”和“估计误差”？前者只要算，后者要写余项或误差界。</p>
+</li>
+<li>
+<p>是否知道每个方法的适用条件？二分要连续，Newton 要 f'≠0，Cholesky 要对称正定，SOR 要 0&lt;ω&lt;2，复化 Simpson 要 n 为偶数。</p>
+</li>
+<li>
+<p>考前最后一遍：只看“易错提醒”和附录 A 的速查表。</p>
+</li>
+</ul></div>
+    <div class="doc-foot">
+      <span>期末复习馆 · 仅供个人复习使用</span>
+      <span>2026—2027 学年第一学期</span>
+    </div>
+  </article>
+</div>
+</body>
+</html>
